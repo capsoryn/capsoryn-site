@@ -15,7 +15,14 @@ Links between docs (`quickstart.md`) become site links (`/docs/quickstart/`). Ot
 
 Set `SITE_URL` at build time if the site isn't served from `https://capsoryn.sh`.
 
-## Deploy (Cloudflare Pages)
+## Hosting
+
+There are two ways to host the site; use one.
+
+- **The project server** (the default for a domain registered at MonoVM): `deploy/go-live.sh`, below.
+- **Cloudflare Pages**: the deploy workflow, below. It stays switched off until its secrets are set.
+
+### Cloudflare Pages
 
 `.github/workflows/deploy.yml` builds and deploys to the Pages project `capsoryn-site` on every push to `main`. It needs two repository secrets, and skips until they exist:
 
@@ -26,9 +33,9 @@ Create the project once (`npx wrangler pages project create capsoryn-site --prod
 
 `public/_headers` sets security headers and long caching for `/_next/static/`. To check them locally: `npx wrangler pages dev out`.
 
-## Hosting
+### The project server
 
-The site runs on the project server behind nginx, with a Let's Encrypt certificate.
+nginx serves the built files, with a Let's Encrypt certificate that renews itself.
 
 1. At the domain registrar, add A records for the domain and `www` pointing at `45.94.81.237`.
 2. On the server: `deploy/go-live.sh <domain>`. It checks DNS, builds, publishes to `/var/www/<domain>`, gets the certificate and installs the nginx site.
