@@ -14,3 +14,14 @@ The docs are written in the [capsoryn](https://github.com/capsoryn/capsoryn) rep
 Links between docs (`quickstart.md`) become site links (`/docs/quickstart/`). Other relative links point to the file on GitHub.
 
 Set `SITE_URL` at build time if the site isn't served from `https://capsoryn.sh`.
+
+## Deploy (Cloudflare Pages)
+
+`.github/workflows/deploy.yml` builds and deploys to the Pages project `capsoryn-site` on every push to `main`. It needs two repository secrets, and skips until they exist:
+
+- `CLOUDFLARE_API_TOKEN`: an API token with **Account > Cloudflare Pages > Edit**
+- `CLOUDFLARE_ACCOUNT_ID`: the account id from the Cloudflare dashboard
+
+Create the project once (`npx wrangler pages project create capsoryn-site --production-branch main`), or let the first deploy create it. The site is then at `https://capsoryn-site.pages.dev`. To use a domain, add it under the project's **Custom domains**, and set the repository variable `SITE_URL` to it.
+
+`public/_headers` sets security headers and long caching for `/_next/static/`. To check them locally: `npx wrangler pages dev out`.
