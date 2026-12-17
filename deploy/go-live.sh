@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the Capsoryn site and serve it on https://<domain> from this server.
 # Run after the domain's A record (and www, if you want it) points at this server:
-#   /root/capsoryn/capsoryn-site/deploy/go-live.sh capsoryn.sh
+#   /root/capsoryn/capsoryn-site/deploy/go-live.sh capsoryn.xyz
 # Re-run it to publish a new version: it rebuilds, swaps the files in one step and keeps
 # the last three builds. Touches only this site's nginx file, webroot and certificate.
 set -euo pipefail
@@ -20,11 +20,11 @@ echo "ok${WWW:+ (www.$D too)}"
 
 say "2. Build"
 cd "$HERE"
-pnpm install --frozen-lockfile --silent
-pnpm -s sync
+pnpm install --frozen-lockfile >/dev/null
+pnpm run sync >/dev/null
 git diff --quiet -- content || echo "note: the docs changed since the last commit of capsoryn-site; commit content/ too."
 rm -rf out
-SITE_URL="https://$D" NEXT_TELEMETRY_DISABLED=1 pnpm -s build >/dev/null
+SITE_URL="https://$D" NEXT_TELEMETRY_DISABLED=1 pnpm run build >/dev/null
 [ -f out/index.html ] && [ -f out/404.html ] || { echo "build produced no site"; exit 1; }
 echo "ok: $(find out -type f | wc -l) files"
 

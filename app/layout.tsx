@@ -12,7 +12,7 @@ const description =
   "An open-source runtime for portable AI agents. Checkpoint every step, survive a crash, move to another machine, switch models mid-task, and prove the record on-chain.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL ?? "https://capsoryn.sh"),
+  metadataBase: new URL(process.env.SITE_URL ?? "https://capsoryn.xyz"),
   title: { default: "Capsoryn: intelligence without a fixed runtime", template: "%s | Capsoryn" },
   description,
   openGraph: { title: "Capsoryn", description, type: "website" },

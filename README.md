@@ -13,7 +13,7 @@ The docs are written in the [capsoryn](https://github.com/capsoryn/capsoryn) rep
 
 Links between docs (`quickstart.md`) become site links (`/docs/quickstart/`). Other relative links point to the file on GitHub.
 
-Set `SITE_URL` at build time if the site isn't served from `https://capsoryn.sh`.
+Set `SITE_URL` at build time if the site isn't served from `https://capsoryn.xyz`.
 
 ## Hosting
 
