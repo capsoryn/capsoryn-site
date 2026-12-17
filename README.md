@@ -25,3 +25,13 @@ Set `SITE_URL` at build time if the site isn't served from `https://capsoryn.sh`
 Create the project once (`npx wrangler pages project create capsoryn-site --production-branch main`), or let the first deploy create it. The site is then at `https://capsoryn-site.pages.dev`. To use a domain, add it under the project's **Custom domains**, and set the repository variable `SITE_URL` to it.
 
 `public/_headers` sets security headers and long caching for `/_next/static/`. To check them locally: `npx wrangler pages dev out`.
+
+## Hosting
+
+The site runs on the project server behind nginx, with a Let's Encrypt certificate.
+
+1. At the domain registrar, add A records for the domain and `www` pointing at `45.94.81.237`.
+2. On the server: `deploy/go-live.sh <domain>`. It checks DNS, builds, publishes to `/var/www/<domain>`, gets the certificate and installs the nginx site.
+3. To publish changes later, run the same command again. It swaps the files in one step and keeps the last three builds.
+
+`deploy/test-local.sh` runs the same nginx config on `127.0.0.1:18443` with a self-signed certificate and checks it, without touching the live nginx.

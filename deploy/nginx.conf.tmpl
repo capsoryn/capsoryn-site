@@ -1,0 +1,36 @@
+# capsoryn-site: the static Capsoryn site for @DOMAIN@. Installed by capsoryn-site/deploy/go-live.sh.
+server {
+    listen @HTTP_LISTEN@;
+    server_name @DOMAIN@ @WWW@;
+    location /.well-known/acme-challenge/ { root @ACME@; }
+    location / { return 301 https://@DOMAIN@$request_uri; }
+}
+@WWW_BLOCK@
+server {
+    listen @HTTPS_LISTEN@ ssl;
+    server_name @DOMAIN@;
+    ssl_certificate     @CERT@;
+    ssl_certificate_key @KEY@;
+    @SSL_EXTRA@
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'" always;
+
+    root @ROOT@;
+    index index.html;
+    gzip on;
+    gzip_types text/css application/javascript image/svg+xml application/json text/plain;
+
+    location / {
+        limit_except GET HEAD { deny all; }
+        try_files $uri $uri/ $uri.html =404;
+    }
+    # file names under _next/static change with every build, so they can be cached for good
+    location /_next/static/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Content-Type-Options nosniff always;
+    }
+    error_page 404 /404.html;
+}
