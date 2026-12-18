@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import type { Lang } from "@/lib/lang";
 
 /** A silent looping clip that plays only while on screen, and waits for a click under reduced motion. */
-export default function Clip({ src, poster, label }: { src: string; poster: string; label: string }) {
+export default function Clip({ src, poster, label, lang }: { src: string; poster: string; label: string; lang: Lang }) {
+  const zh = lang === "zh";
   const video = useRef<HTMLVideoElement>(null);
   const wanted = useRef(true); // false once the visitor pauses it
   const [playing, setPlaying] = useState(false);
@@ -28,9 +30,9 @@ export default function Clip({ src, poster, label }: { src: string; poster: stri
   return (
     <div className="clip">
       <div className="bar">
-        <span className="name"><i className={playing ? "sq on" : "sq"} />Dashboard</span>
-        <span className="state">Recording</span>
-        <button type="button" onClick={toggle}>{playing ? "Pause" : "Play"}</button>
+        <span className="name"><i className={playing ? "sq on" : "sq"} />{zh ? "控制台" : "Dashboard"}</span>
+        <span className="state">{zh ? "录屏" : "Recording"}</span>
+        <button type="button" onClick={toggle}>{zh ? (playing ? "暂停" : "播放") : playing ? "Pause" : "Play"}</button>
       </div>
       <video ref={video} poster={poster} width={1280} height={800} muted loop playsInline preload="none"
         aria-label={label} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>

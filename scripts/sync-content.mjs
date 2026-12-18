@@ -14,5 +14,6 @@ mkdirSync(join(out, "docs"), { recursive: true });
 for (const f of readdirSync(join(runtime, "docs")).filter((f) => f.endsWith(".md"))) {
   cpSync(join(runtime, "docs", f), join(out, "docs", f));
 }
+cpSync(join(runtime, "docs/zh"), join(out, "docs/zh"), { recursive: true });
 cpSync(join(spec, "SPEC.md"), join(out, "spec.md"));
-console.log(`synced ${readdirSync(join(out, "docs")).length} docs and the spec`);
+console.log(`synced ${readdirSync(join(out, "docs"), { recursive: true }).filter((f) => String(f).endsWith(".md")).length} docs and the spec`);

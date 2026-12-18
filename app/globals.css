@@ -168,6 +168,19 @@ th {
   text-transform: uppercase;
 }
 
+/* Chinese: the reader's own system font, and room between characters */
+:lang(zh) {
+  --cjk: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC";
+  --display: var(--font-sans), var(--cjk), sans-serif;
+  --body: var(--font-sans), var(--cjk), sans-serif;
+  --code: var(--font-jetbrains), var(--cjk), monospace;
+}
+
+body > div:lang(zh) {
+  font-family: var(--body);
+  line-break: strict;
+}
+
 /* a square marker: filled when something is on, outlined when it is off */
 .sq {
   display: inline-block;
@@ -1585,5 +1598,57 @@ tr:last-child td {
 @media (max-width: 350px) {
   .top nav {
     gap: 13px;
+  }
+}
+
+/* Chinese headings: no tightened tracking, taller lines, measures counted in characters */
+:lang(zh) :is(h1, h2, h3, strong, dt, .lede) {
+  letter-spacing: 0;
+}
+
+:lang(zh) :is(h1, h2) {
+  line-height: 1.22;
+  font-weight: 500;
+}
+
+:lang(zh) .hero h1 {
+  max-width: none;
+  font-size: calc(var(--t-hero) * 0.84);
+  line-height: 1.14;
+}
+
+:lang(zh) .hero h1 span {
+  display: block;
+}
+
+:lang(zh) .lede {
+  max-width: 25em;
+  line-height: 1.75;
+}
+
+:lang(zh) :is(p, li, dd) {
+  line-height: 1.75;
+}
+
+.doc-nav small,
+.doc-list small {
+  font-size: 0.75em;
+  color: var(--text-3);
+}
+
+/* titles break only at punctuation and at the zero-width spaces written into them */
+:lang(zh) :is(h1, h2) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.top nav .lang {
+  white-space: nowrap;
+}
+
+/* on phones the spec is one tap away, in the docs */
+@media (max-width: 520px) {
+  .top nav .wide-only {
+    display: none;
   }
 }

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { Lang } from "@/lib/lang";
 import log from "@/lib/replay.json";
 
 type Ev = { seq: number; t: number; clock: string; type: string; hash: string; text: string; meta?: string; cp?: string; model?: string; file?: string; body?: string };
@@ -8,8 +9,29 @@ const END = EVENTS[EVENTS.length - 1].t + 1;
 const HANDOVER = EVENTS.findIndex((e) => e.type === "model_switch");
 const side = (i: number) => (i >= HANDOVER ? "b" : "a");
 
+// the log's fixed phrases; commands, file names and numbers stay as recorded
+const ZH: [RegExp, string][] = [
+  [/^Capsule created$/, "胶囊已创建"],
+  [/^Run started in the Docker sandbox$/, "在 Docker 沙箱中开始运行"],
+  [/^(\S+) replied$/, "$1 已回复"],
+  [/^([\d,]+) tokens in, ([\d,]+) out$/, "输入 $1 tokens，输出 $2"],
+  [/^wrote (\d+) bytes to (\S+)$/, "已向 $2 写入 $1 字节"],
+  [/^Run stopped after 2 steps$/, "运行 2 步后停止"],
+  [/^capsoryn switch: (\S+) to (\S+)$/, "capsoryn switch：$1 换成 $2"],
+  [/^exit code: 0, 3 tests ok$/, "退出码 0，3 个测试通过"],
+  [/^Success check passed$/, "成功检查已通过"],
+  [/^Run completed$/, "运行完成"],
+  [/^Created calc\.py with an add function and test_calc\.py with unit tests\.$/, "创建了含 add 函数的 calc.py 和含单元测试的 test_calc.py。（译文）"],
+];
+const toZh = (s: string) => {
+  const hit = ZH.find(([re]) => re.test(s));
+  return hit ? s.replace(hit[0], hit[1]) : s;
+};
+
 /** A recorded run, played back: the events, files and hashes are the ones in that capsule's log. */
-export default function Replay() {
+export default function Replay({ lang }: { lang: Lang }) {
+  const zh = lang === "zh";
+  const say = zh ? toZh : (s: string) => s;
   const box = useRef<HTMLDivElement>(null);
   const feed = useRef<HTMLOListElement>(null);
   const [t, setT] = useState(END);
@@ -66,9 +88,9 @@ export default function Replay() {
     <div className="replay" ref={box}>
       <div className="bar">
         <span className={`name ${count > HANDOVER ? "b" : "a"}`}>{model}</span>
-        <span className="state">{done ? "Completed" : count > HANDOVER ? "Continuing the work" : "Working"}</span>
+        <span className="state">{zh ? (done ? "已完成" : count > HANDOVER ? "接手继续" : "工作中") : done ? "Completed" : count > HANDOVER ? "Continuing the work" : "Working"}</span>
         <button type="button" onClick={() => { if (done) setT(0); setPlaying(done || !playing); }}>
-          {done ? "Play again" : playing ? "Pause" : "Play"}
+          {zh ? (done ? "重新播放" : playing ? "暂停" : "播放") : done ? "Play again" : playing ? "Pause" : "Play"}
         </button>
       </div>
       <div className="replay-line" aria-hidden="true">
@@ -80,13 +102,13 @@ export default function Replay() {
         )}
       </div>
       <div className="replay-body">
-        <ol className="feed" ref={feed} tabIndex={0} aria-label="Event log">
+        <ol className="feed" ref={feed} tabIndex={0} aria-label={zh ? "事件日志" : "Event log"}>
           {shown.map((e) => (
             <li key={e.seq} className={`${side(EVENTS.indexOf(e))} ${e.type}`}>
-              <code className="hash" title="Start of this event's hash">{e.hash}</code>
+              <code className="hash" title={zh ? "此事件哈希的开头" : "Start of this event's hash"}>{e.hash}</code>
               <span>
-                {e.text}
-                {e.meta && <small>{e.meta}</small>}
+                {say(e.text)}
+                {e.meta && <small>{say(e.meta)}</small>}
               </span>
             </li>
           ))}
@@ -95,7 +117,7 @@ export default function Replay() {
           <div className="file-tabs">
             {files.length ? files.map((e) => (
               <button key={e.seq} type="button" aria-pressed={open === e} onClick={() => setFile(e.file!)}>{e.file}</button>
-            )) : <span>workspace/ is empty</span>}
+            )) : <span>{zh ? "workspace/ 为空" : "workspace/ is empty"}</span>}
           </div>
           <pre><code>{typed}</code></pre>
         </div>

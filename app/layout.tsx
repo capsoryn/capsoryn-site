@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
 import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
-import { APP, GITHUB } from "@/lib/content";
 import "./globals.css";
 
 const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans" });
@@ -20,57 +18,11 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0b0a09", colorScheme: "dark" };
 
-function Mark() {
-  return (
-    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" className="mark">
-          <path d="M12.00 0.50 17.43 3.63 7.47 9.38 2.04 6.25z" fill="#8b837a" />
-          <path d="M2.04 17.75 12.00 23.50 12.00 17.23 7.47 14.62 7.47 9.38 2.04 6.25z" fill="#57504a" />
-          <path d="M12.00 23.50 21.96 17.75 21.96 11.48 12.00 17.23z" fill="#36312d" />
-          <path d="M17.98 3.95 21.96 6.25 12.00 12.00 8.02 9.70z" fill="#ffb37f" />
-          <path d="M8.02 14.30 12.00 16.60 12.00 12.00 8.02 9.70z" fill="#ff6b1a" />
-          <path d="M12.00 16.60 21.96 10.85 21.96 6.25 12.00 12.00z" fill="#c4480a" />
-        </svg>
-  );
-}
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // pages under /zh/ get lang="zh-CN" from scripts/lang.mjs after the build
   return (
-    <html lang="en" className={`${sans.variable} ${jetbrains.variable}`}>
-      <body>
-        <a className="skip" href="#main">Skip to content</a>
-        <header className="top">
-          <div className="wrap top-in">
-            <Link href="/" className="brand">
-              <Mark />
-              <span>Capsoryn</span>
-            </Link>
-            <nav aria-label="Site">
-              <Link href="/docs/">Docs</Link>
-              <Link href="/spec/">Spec</Link>
-              <a href={`${GITHUB}/capsoryn`}>GitHub</a>
-              <a className="top-cta" href={APP}>Open app</a>
-            </nav>
-          </div>
-        </header>
-        <main id="main">{children}</main>
-        <footer className="foot">
-          <div className="wrap foot-in">
-            <p>
-              Capsoryn is open source under the Apache 2.0 license. The capsule format is an open spec that any runtime
-              can implement.
-            </p>
-            <nav aria-label="Footer">
-              <a href={APP}>App</a>
-              <Link href="/docs/quickstart/">Quickstart</Link>
-              <Link href="/docs/">Docs</Link>
-              <Link href="/docs/api/">API</Link>
-              <Link href="/spec/">Capsule spec</Link>
-              <Link href="/docs/security/">Security</Link>
-              <a href={`${GITHUB}`}>GitHub</a>
-            </nav>
-          </div>
-        </footer>
-      </body>
+    <html lang="en" className={`${sans.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+      <body>{children}</body>
     </html>
   );
 }
