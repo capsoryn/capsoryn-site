@@ -45,8 +45,8 @@ const text: HomeText = {
   },
   dashboard: {
     title: "See a crash, then the comeback",
-    text: <>The <a href={`${GITHUB}/capsoryn-web`}>dashboard</a> runs on your own computer and follows your agents live, or <a href={APP}>use it online</a>: sign in with your email or wallet and run a few small agents a day on GigaChat. Here a run is killed mid-step, then resumed from its last checkpoint. It&rsquo;s the real dashboard with the scripted test model; only the timing is edited.</>,
-    label: "Screen recording of the dashboard: an agent is running, is killed, shows as interrupted, then resumes and passes its check.",
+    text: <>The <a href={`${GITHUB}/capsoryn-web`}>dashboard</a> runs on your own computer and follows your agents live, or <a href={APP}>use it online</a>: sign in with your email or wallet and run a few small agents a day on GigaChat. Here a run is killed mid-step, then resumed from its last checkpoint until its files are done. It&rsquo;s the real dashboard with the scripted test model; only the timing is edited and a pointer added.</>,
+    label: "Screen recording of the dashboard: an agent is running, is killed, shows as interrupted, then resumes, passes its check and shows the files it wrote.",
   },
   folder: {
     title: "The whole agent is a folder",

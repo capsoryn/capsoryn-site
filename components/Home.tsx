@@ -99,7 +99,7 @@ export default function Home({ lang, t }: { lang: Lang; t: HomeText }) {
             <h2 id="dashboard">{t.dashboard.title}</h2>
             <p>{t.dashboard.text}</p>
           </div>
-          <Clip src="/dashboard" poster="/dashboard.webp"
+          <Clip src="/agent-run" poster="/agent-run.webp"
             label={t.dashboard.label} lang={lang} />
         </div>
       </section>
