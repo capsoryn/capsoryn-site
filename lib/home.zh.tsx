@@ -50,7 +50,7 @@ const text: HomeText = {
   },
   folder: {
     title: "整个智能体​就是一个文件夹",
-    text: <>没有任何东西藏在进程、厂商的会话或数据库里。你可以复制它、备份它，打开下面的任何文件。格式是一份<Link href="/spec/">开放规范</Link>（英文），其他运行时也能接着运行同一个胶囊。</>,
+    text: <>没有任何东西藏在进程、厂商的会话或数据库里。你可以复制它、备份它，打开下面的任何文件。格式是一份<Link href="/zh/spec/">开放规范</Link>，其他运行时也能接着运行同一个胶囊。</>,
   },
   api: {
     title: "用你自己的代码​运行智能体",
@@ -61,7 +61,7 @@ const text: HomeText = {
   },
   measured: {
     title: "实测结果，失败也算在内",
-    text: <>测试于 2026 年 12 月 17 日和 18 日进行。原始数据在代码仓库里，<Link href="/docs/smoke/">完整报告</Link>（英文）列出了失败的项目。</>,
+    text: <>测试于 2026 年 12 月 17 日和 18 日进行。原始数据在代码仓库里，<Link href="/zh/docs/smoke/">完整报告</Link>列出了失败的项目。</>,
     trials: "100 次试验：98 次恢复，2 次在终止前已完成",
     tallies: ["Max 转 Pro", "仅 Max", "仅 Pro"],
     items: [
@@ -77,7 +77,7 @@ const text: HomeText = {
         n: "7 / 10",
         what: "个编程任务在中途换模型后通过",
         note: "前两步由 GigaChat-2-Max 完成，之后交给 GigaChat-2-Pro。单独运行时，Max 通过 6 个，Pro 通过 4 个。每项只运行一次，差异可能只是偶然。",
-        link: ["换模型测试（英文）", "/docs/bench/"],
+        link: ["换模型测试", "/zh/docs/bench/"],
       },
       {
         n: "42 秒",
@@ -95,7 +95,7 @@ const text: HomeText = {
   },
   limits: {
     title: "它做不到什么",
-    text: <>在依赖它之前，请先阅读<Link href="/zh/docs/limits/">全部限制</Link>和<Link href="/docs/security/">安全模型</Link>（英文）。</>,
+    text: <>在依赖它之前，请先阅读<Link href="/zh/docs/limits/">全部限制</Link>和<Link href="/zh/docs/security/">安全模型</Link>。</>,
     items: [
       ["换模型转移的是工作，不是思路。", "新模型会读到上一个模型做过的一切，然后自己做决定。"],
       ["凭证证明的是记录，不是结果。", "它说明日志没有被改动，不说明智能体写的代码是对的。"],

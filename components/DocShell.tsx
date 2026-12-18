@@ -30,11 +30,11 @@ export default function DocShell({
         </Link>
         {nav.map((d) => (
           <Link key={d.slug} href={d.href} aria-current={current === d.slug ? "page" : undefined}>
-            {d.title}{d.english && <small> 英文</small>}
+            {d.title}
           </Link>
         ))}
-        <Link href="/spec/" aria-current={current === "spec" ? "page" : undefined}>
-          {zh ? <>胶囊规范<small> 英文</small></> : "Capsule spec"}
+        <Link href={`${home(lang)}spec/`} aria-current={current === "spec" ? "page" : undefined}>
+          {zh ? "胶囊规范" : "Capsule spec"}
         </Link>
       </nav>
       <article className="prose">

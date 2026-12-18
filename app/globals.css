@@ -1630,11 +1630,6 @@ tr:last-child td {
   line-height: 1.75;
 }
 
-.doc-nav small,
-.doc-list small {
-  font-size: 0.75em;
-  color: var(--text-3);
-}
 
 /* titles break only at punctuation and at the zero-width spaces written into them */
 :lang(zh) :is(h1, h2) {
@@ -1651,4 +1646,12 @@ tr:last-child td {
   .top nav .wide-only {
     display: none;
   }
+}
+
+:lang(zh) th {
+  white-space: nowrap;
+}
+
+:lang(zh) .prose td:first-child {
+  min-width: 11em;
 }

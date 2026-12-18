@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, posix } from "node:path";
-import { ZH_DOCS, type Lang } from "./lang";
+import { home, type Lang } from "./lang";
 import { Marked, Renderer, type Tokens } from "marked";
 
 const CONTENT = join(process.cwd(), "content");
@@ -9,15 +9,6 @@ export const GITHUB = "https://github.com/capsoryn";
 
 /** Docs in reading order; the index page (README.md) is the docs home. */
 export const DOC_ORDER = ["quickstart", "api", "architecture", "limits", "security", "chain", "bench", "smoke", "demo"];
-
-const ZH_TITLES: Record<string, string> = {
-  architecture: "工作原理",
-  security: "安全模型",
-  chain: "链上凭证",
-  bench: "性能测试",
-  smoke: "完整检查报告",
-  demo: "七步演示",
-};
 
 export function slugify(text: string) {
   return text
@@ -34,7 +25,7 @@ export function slugify(text: string) {
  */
 function rewrite(href: string, repo: string, dir: string, docsLinks: boolean) {
   if (/^(https?:|mailto:)/.test(href)) {
-    return href.replace(/^https:\/\/github\.com\/capsoryn\/capsule-spec\/?$/, "/spec/");
+    return href.replace(/^https:\/\/github\.com\/capsoryn\/capsule-spec\/?$/, dir === "docs/zh" ? "/zh/spec/" : "/spec/");
   }
   if (href.startsWith("#")) return href;
   const [path, hash] = href.split("#");
@@ -57,7 +48,7 @@ function render(md: string, repo: string, dir: string, docsLinks: boolean) {
       heading({ tokens, depth }: Tokens.Heading) {
         const html = this.parser.parseInline(tokens);
         const id = slugify(html);
-        if (depth === 2) toc.push({ id, text: html.replace(/<[^>]+>/g, "") });
+        if (depth === 2) toc.push({ id, text: html.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&") });
         return `<h${depth} id="${id}">${html}</h${depth}>\n`;
       },
       link({ href, title, tokens }: Tokens.Link) {
@@ -89,17 +80,13 @@ export function getDoc(slug: string, lang: Lang = "en") {
   return render(md, "capsoryn", dir, true);
 }
 
-export function getSpec() {
-  return render(readFileSync(join(CONTENT, "spec.md"), "utf8"), "capsule-spec", "", false);
+export function getSpec(lang: Lang = "en") {
+  return render(readFileSync(join(CONTENT, lang === "zh" ? "spec.zh.md" : "spec.md"), "utf8"), "capsule-spec", "", false);
 }
 
-/** The docs in reading order. In Chinese, translated ones come first and the rest lead to the English page. */
-export function docNav(lang: Lang = "en"): { slug: string; title: string; href: string; english: boolean }[] {
+/** The docs in reading order. Every page exists in both languages; a missing translation fails the build. */
+export function docNav(lang: Lang = "en") {
   const all = docSlugs();
   const order = [...DOC_ORDER.filter((s) => all.includes(s)), ...all.filter((s) => !DOC_ORDER.includes(s))];
-  if (lang === "en") return order.map((slug) => ({ slug, title: getDoc(slug).title, href: `/docs/${slug}/`, english: false }));
-  return [
-    ...ZH_DOCS.map((slug) => ({ slug, title: getDoc(slug, "zh").title, href: `/zh/docs/${slug}/`, english: false })),
-    ...order.filter((s) => !ZH_DOCS.includes(s)).map((slug) => ({ slug, title: ZH_TITLES[slug] ?? getDoc(slug).title, href: `/docs/${slug}/`, english: true })),
-  ];
+  return order.map((slug) => ({ slug, title: getDoc(slug, lang).title, href: `${home(lang)}docs/${slug}/` }));
 }

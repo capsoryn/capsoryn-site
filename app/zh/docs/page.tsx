@@ -23,19 +23,19 @@ const BLURB: Record<string, string> = {
 export default function DocsHome() {
   return (
     <DocShell current="" title="文档" html="" toc={[]} source={`${GITHUB}/capsoryn/tree/main/docs/zh`} lang="zh">
-      <p>第一次来？从快速上手开始，不需要 API 密钥。标有“英文”的页面还没有翻译。</p>
+      <p>第一次来？从快速上手开始，不需要 API 密钥。</p>
       <dl className="doc-list">
         {docNav("zh").map((d) => (
           <div key={d.slug}>
             <dt>
-              <Link href={d.href}>{d.title}</Link>{d.english && <small> 英文</small>}
+              <Link href={d.href}>{d.title}</Link>
             </dt>
             <dd>{BLURB[d.slug] ?? ""}</dd>
           </div>
         ))}
         <div>
           <dt>
-            <Link href="/spec/">胶囊规范</Link><small> 英文</small>
+            <Link href="/zh/spec/">胶囊规范</Link>
           </dt>
           <dd>文件格式，供想编写其他运行时或工具的人参考。</dd>
         </div>

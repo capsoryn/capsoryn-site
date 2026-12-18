@@ -16,4 +16,5 @@ for (const f of readdirSync(join(runtime, "docs")).filter((f) => f.endsWith(".md
 }
 cpSync(join(runtime, "docs/zh"), join(out, "docs/zh"), { recursive: true });
 cpSync(join(spec, "SPEC.md"), join(out, "spec.md"));
+cpSync(join(spec, "SPEC.zh.md"), join(out, "spec.zh.md"));
 console.log(`synced ${readdirSync(join(out, "docs"), { recursive: true }).filter((f) => String(f).endsWith(".md")).length} docs and the spec`);

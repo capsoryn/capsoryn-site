@@ -8,7 +8,8 @@
     "dev": "next dev -p 3100",
     "build": "next build && node scripts/lang.mjs",
     "preview": "npx --yes serve out -l 3100",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:zh": "node scripts/check-zh.mjs"
   },
   "dependencies": {
     "marked": "^15.0.0",

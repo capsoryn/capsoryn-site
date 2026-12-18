@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import DocShell from "@/components/DocShell";
-import { GITHUB, getDoc } from "@/lib/content";
-import { ZH_DOCS } from "@/lib/lang";
+import { GITHUB, docSlugs, getDoc } from "@/lib/content";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return ZH_DOCS.map((slug) => ({ slug }));
+  return docSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

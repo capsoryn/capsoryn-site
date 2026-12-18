@@ -45,7 +45,7 @@ export default function Chrome({ lang, children }: { lang: Lang; children: React
           </Link>
           <nav aria-label={t.site}>
             <Link href={`${at}docs/`}>{t.docs}</Link>
-            <Link href="/spec/" className="wide-only">{t.spec}</Link>
+            <Link href={`${at}spec/`} className="wide-only">{t.spec}</Link>
             <a href={`${GITHUB}/capsoryn`}>GitHub</a>
             <LangLink lang={lang} />
             <a className="top-cta" href={app}>{t.open}</a>
@@ -61,8 +61,8 @@ export default function Chrome({ lang, children }: { lang: Lang; children: React
             <Link href={`${at}docs/quickstart/`}>{t.quickstart}</Link>
             <Link href={`${at}docs/`}>{t.docs}</Link>
             <Link href={`${at}docs/api/`}>API</Link>
-            <Link href="/spec/">{t.capsuleSpec}</Link>
-            <Link href="/docs/security/">{t.security}</Link>
+            <Link href={`${at}spec/`}>{t.capsuleSpec}</Link>
+            <Link href={`${at}docs/security/`}>{t.security}</Link>
             <a href={`${GITHUB}`}>GitHub</a>
           </nav>
         </div>
