@@ -99,8 +99,8 @@ export default function Home() {
             <div className="hero-text">
               <h1>Intelligence without a fixed runtime.</h1>
               <p className="lede">
-                Capsoryn keeps an AI agent&rsquo;s whole working state in one capsule. Crash it, move it or hand it to
-                another model, and the work carries on.
+                Capsoryn preserves an AI agent&rsquo;s working state in a portable execution container. Checkpoint its
+                progress, switch models, migrate between machines and resume without starting over.
               </p>
               <p className="cta">
                 <Link className="btn primary" href="/docs/quickstart/">

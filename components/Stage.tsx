@@ -27,7 +27,15 @@ export default function Stage({ children }: { children: React.ReactNode }) {
         stage.set(scene, slot);
         setState("live");
 
-        const size = new ResizeObserver(() => stage?.resize());
+        const fit = () => {
+          stage?.resize();
+          const h1 = root.querySelector("h1"), tall = canvas.current?.clientHeight;
+          if (!h1 || !tall) return;
+          const box = h1.getBoundingClientRect();
+          stage?.beside((box.top - root.getBoundingClientRect().top + box.height * 0.62) / tall);
+        };
+        document.fonts?.ready.then(() => !gone && fit());
+        const size = new ResizeObserver(fit);
         size.observe(canvas.current!);
         let onScreen = true;
         const pace = () => (onScreen && !document.hidden ? stage?.start() : stage?.stop());
