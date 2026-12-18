@@ -48,7 +48,7 @@ export default function Chrome({ lang, children }: { lang: Lang; children: React
             <Link href={`${at}spec/`} className="wide-only">{t.spec}</Link>
             <a href={`${GITHUB}/capsoryn`}>GitHub</a>
             <LangLink lang={lang} />
-            <a className="top-cta" href={app}>{t.open}</a>
+            <a className="btn small" href={app}>{t.open}</a>
           </nav>
         </div>
       </header>

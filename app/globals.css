@@ -279,15 +279,9 @@ body > div:lang(zh) {
   color: var(--text);
 }
 
-.top nav .top-cta {
+.top nav .btn,
+.top nav .btn:hover {
   color: var(--text);
-  border: 1px solid var(--text);
-  padding: 9px 18px;
-}
-
-.top nav .top-cta:hover {
-  color: var(--ink);
-  background: var(--text);
 }
 
 .foot {
@@ -316,45 +310,103 @@ body > div:lang(zh) {
 
 /* ------------------------------------------------------------------ buttons */
 
-/* the primary button glows like the core */
+/* a key: a front face standing --d proud of the page, with its right and lower sides showing; pressing sinks it */
 .btn {
+  --d: 8px;
+  --face: #26221e;
+  --rim: #6b6158;
+  --side: #3a342f;
+  --under: #57504a;
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 52px;
+  justify-content: center;
+  min-height: 54px;
+  margin: 0 var(--d) var(--d) 0;
   padding: 0 26px;
-  border: 1px solid var(--edge);
+  border: 1px solid var(--rim);
+  background: var(--face);
+  color: var(--text);
   text-decoration: none;
-  background: color-mix(in srgb, var(--ground) 60%, transparent);
+  white-space: nowrap;
+  user-select: none;
 }
 
-.btn:hover {
-  border-color: var(--text);
+/* both sides in one piece, mitred where they meet */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px calc(-1px - var(--d)) calc(-1px - var(--d)) -1px;
+  background:
+    linear-gradient(to top right, var(--under) 50%, var(--side) 50%) right bottom / var(--d) var(--d) no-repeat,
+    linear-gradient(var(--side), var(--side)) right top / var(--d) 100% no-repeat,
+    var(--under);
+  clip-path: polygon(
+    calc(100% - var(--d)) 0, 100% var(--d), 100% 100%, var(--d) 100%, 0 calc(100% - var(--d)),
+    calc(100% - var(--d)) calc(100% - var(--d))
+  );
+}
+
+.btn.small {
+  --d: 5px;
+  min-height: 40px;
+  padding: 0 18px;
 }
 
 .btn.primary {
-  border: 0;
+  --face: var(--accent);
+  --rim: #ffa36b;
+  --side: #8a3206;
+  --under: #c4480a;
   color: var(--ink);
   font-weight: 600;
-  padding-right: 74px;
-  background: linear-gradient(90deg, var(--accent) calc(100% - 50px), var(--ink) calc(100% - 50px), var(--ink) calc(100% - 49px), var(--accent) calc(100% - 49px));
-  box-shadow: 0 0 44px -10px var(--accent);
+}
+
+.btn:hover {
+  --face: #37312b;
+  --rim: #a0958a;
+}
+
+.btn.primary:hover {
+  --face: #ff8238;
+  --rim: #ffc39a;
+}
+
+.btn:active {
+  transform: translate(var(--d), var(--d));
+}
+
+/* sunk: the sides are gone, and the strip it moved away from still counts as the button, so no click is lost */
+.btn:active::before {
+  inset: calc(-1px - var(--d)) -1px -1px calc(-1px - var(--d));
+  background: none;
+  clip-path: none;
+}
+
+.btn:focus-visible {
+  outline-offset: calc(var(--d) + 3px);
+}
+
+.btn.primary {
+  padding: 0 78px 0 26px;
+  background: linear-gradient(90deg, var(--face) calc(100% - 54px), var(--ink) calc(100% - 54px), var(--ink) calc(100% - 53px), var(--face) calc(100% - 53px));
 }
 
 .btn.primary::after {
   content: "";
   position: absolute;
-  right: 20px;
+  right: 23px;
   width: 9px;
   height: 9px;
-  border: solid var(--ink);
+  border: solid currentColor;
   border-width: 2.5px 2.5px 0 0;
   transform: rotate(45deg);
-  transition: transform 0.2s;
 }
 
-.btn.primary:hover::after {
-  transform: translateX(4px) rotate(45deg);
+@media (prefers-reduced-motion: no-preference) {
+  .btn {
+    transition: transform 70ms ease-out;
+  }
 }
 
 /* ------------------------------------------------------------------ the pinned capsule */
@@ -1392,7 +1444,7 @@ tr:last-child td {
     gap: 20px;
   }
 
-  .top nav .top-cta {
+  .top nav .btn {
     display: none;
   }
 
@@ -1411,12 +1463,14 @@ tr:last-child td {
   }
 
   .btn {
+    --d: 6px;
     min-height: 48px;
     padding: 0 20px;
   }
 
   .btn.primary {
-    padding-right: 66px;
+    padding-left: 20px;
+    padding-right: 72px;
   }
 
   .console-keys {
