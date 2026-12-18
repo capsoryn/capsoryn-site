@@ -1,85 +1,81 @@
 import Link from "next/link";
+import Console from "@/components/Console";
 import Copy from "@/components/Copy";
-import HeroStrand from "@/components/HeroStrand";
+import Replay from "@/components/Replay";
+import Stage from "@/components/Stage";
 import { GITHUB } from "@/lib/content";
 
 const RUNTIME = `${GITHUB}/capsoryn`;
 const BLOB = `${RUNTIME}/blob/main`;
 
+const SCENES: { scene: string; title: string; text: string; cmd: string[] }[] = [
+  {
+    scene: "kill",
+    title: "Kill it. It comes back.",
+    text: "Every step ends in a checkpoint. Cut the power mid-step and the half-finished part is rolled back and run again. Nothing before it is lost.",
+    cmd: ["kill -9 <pid>", "capsoryn resume demo"],
+  },
+  {
+    scene: "switch",
+    title: "Change the model. Keep the work.",
+    text: "The task, the files and the conversation stay where they are. The next call simply goes to a different model.",
+    cmd: ["capsoryn switch demo --model gigachat/GigaChat-2-Pro", "capsoryn resume demo"],
+  },
+  {
+    scene: "move",
+    title: "Move it like a file.",
+    text: "Pack the whole agent into one file and carry on somewhere else. Every byte is checked on import, and export refuses anything that looks like a key.",
+    cmd: ["capsoryn export demo -o demo.capsule", "capsoryn import demo.capsule"],
+  },
+  {
+    scene: "fork",
+    title: "Fork it. Keep the winner.",
+    text: "Start three models from exactly the same state. Compare what each one did, then adopt the branch that passed.",
+    cmd: ["capsoryn fork demo --from cp-0003 --models a,b,c --run", "capsoryn compare demo", "capsoryn promote demo demo.b2"],
+  },
+  {
+    scene: "prove",
+    title: "Prove nothing was edited.",
+    text: "Each event is hash-linked to the one before it, so changing any of them breaks the chain. Put the root on Robinhood Chain and even a rewritten log is caught.",
+    cmd: ["capsoryn verify demo", "capsoryn anchor demo --network rh-mainnet"],
+  },
+];
+
 const FOLDER: [string, string][] = [
-  ["manifest.json", "Name, model, status, and which checkpoint is current"],
   ["task.json", "The goal, the command that decides success, and the budget"],
   ["state/transcript.jsonl", "The whole conversation, in a format no provider owns"],
-  ["events.jsonl", "Every model call and tool call, each hash-linked to the one before"],
-  ["checkpoints/", "One per step: a commit, the transcript length and a log root"],
   ["workspace/", "The agent's files, and the only folder its sandbox can see"],
   ["workspace.git/", "The files' history, kept where the sandbox can't reach it"],
+  ["checkpoints/", "One per step: a commit, the transcript length and a log root"],
+  ["events.jsonl", "Every model call and tool call, hash-linked"],
   ["receipts/", "Transactions that put log roots on Robinhood Chain"],
+  ["manifest.json", "Name, model, status, and the current checkpoint"],
 ];
 
-const STEPS: { title: string; cmd: string[]; text: string }[] = [
+const MEASURED: { n: string; what: string; note: string; link: [string, string] }[] = [
   {
-    title: "Create a capsule",
-    cmd: ["capsoryn new demo --task task.json \\", "    --model anthropic/claude-sonnet-5-5"],
-    text: "A task, a command that decides success, and an empty workspace, all in one folder.",
+    n: "98 of 98",
+    what: "crashed runs recovered",
+    note: "We killed 100 runs at random moments in the Docker sandbox. Two had already finished; the rest resumed, completed and verified.",
+    link: ["Crash trials", `${BLOB}/bench/results/2026-12-17-recovery-docker/trials.csv`],
   },
   {
-    title: "Run it",
-    cmd: ["capsoryn run demo"],
-    text: "The agent works in a Docker sandbox with no network. Each step ends in a checkpoint.",
+    n: "7 of 10",
+    what: "coding tasks passed after a mid-task handover",
+    note: "From GigaChat-2-Max to GigaChat-2-Pro after two steps. Alone, Max passed 6 and Pro 4. One run each, so the differences may be chance.",
+    link: ["Switch bench", "/docs/bench/"],
   },
   {
-    title: "Kill it",
-    cmd: ["kill -9 <pid>", "capsoryn resume demo"],
-    text: "The half-finished step is rolled back and runs again. Nothing before it is lost.",
+    n: "42 s",
+    what: "for every quickstart command, install included",
+    note: "Pasted in order into a fresh container.",
+    link: ["Quickstart", "/docs/quickstart/"],
   },
   {
-    title: "Switch models",
-    cmd: ["capsoryn switch demo --model openai/gpt-5"],
-    text: "Same task, same files, same conversation. The next call goes to a different provider.",
-  },
-  {
-    title: "Move it to another machine",
-    cmd: ["capsoryn export demo -o demo.capsule", "capsoryn import demo.capsule"],
-    text: "One file. Every byte is checked on import, and export refuses anything that looks like a key.",
-  },
-  {
-    title: "Fork it",
-    cmd: ["capsoryn fork demo --from cp-0003 --models a,b,c --run", "capsoryn compare demo", "capsoryn promote demo demo.b2"],
-    text: "Three models start from the same state at once. Compare what they did, keep the one that passed.",
-  },
-  {
-    title: "Prove it",
-    cmd: ["capsoryn verify demo", "capsoryn anchor demo --network rh-mainnet"],
-    text: "Changing any event breaks verification. With the root on-chain, even a rewritten, re-hashed log fails.",
-  },
-];
-
-const MEASURED: { what: string; result: string; link?: [string, string] }[] = [
-  {
-    what: "kill -9 at a random moment, 100 times, Docker sandbox",
-    result: "98 of 98 interrupted runs recovered, finished and verified (2 finished before the kill)",
-    link: ["trials.csv", `${BLOB}/bench/results/2026-12-17-recovery-docker/trials.csv`],
-  },
-  {
-    what: "The smoke checklist on a fresh machine",
-    result: "37 of 37 checks pass",
-    link: ["report", "/docs/smoke/"],
-  },
-  {
-    what: "Every quickstart command, pasted into a fresh container",
-    result: "42 seconds, install included",
-    link: ["quickstart", "/docs/quickstart/"],
-  },
-  {
-    what: "One receipt on Robinhood Chain mainnet",
-    result: "24,609 gas, about 0.0000005 ETH",
-    link: ["transaction", "https://robinhoodchain.blockscout.com/tx/0x3ece930983d8590086db2ce37687c91a28627e5f85452826af1dfca18955f5d7"],
-  },
-  {
-    what: "Ten small coding tasks, handed from GigaChat-2-Max to GigaChat-2-Pro after two steps",
-    result: "7 of 10 passed. Alone, Max passed 6 and Pro 4. One run each, so the differences may be chance.",
-    link: ["bench", "/docs/bench/"],
+    n: "24,609 gas",
+    what: "for one receipt on Robinhood Chain mainnet",
+    note: "About 0.0000005 ETH.",
+    link: ["Transaction", "https://robinhoodchain.blockscout.com/tx/0x3ece930983d8590086db2ce37687c91a28627e5f85452826af1dfca18955f5d7"],
   },
 ];
 
@@ -96,43 +92,68 @@ capsoryn verify demo`;
 export default function Home() {
   return (
     <>
-      <section className="hero">
+      <Stage>
+        <section className="hero" data-scene="run" data-slot="hero">
+          <div className="wrap hero-in">
+            <div className="hero-text">
+              <h1>Intelligence without a fixed runtime.</h1>
+              <p className="lede">
+                Capsoryn keeps an AI agent&rsquo;s whole working state in one capsule. Crash it, move it or hand it to
+                another model, and the work carries on.
+              </p>
+              <p className="cta">
+                <Link className="btn primary" href="/docs/quickstart/">
+                  Run your first agent
+                </Link>
+                <a className="btn" href={RUNTIME}>
+                  View the source
+                </a>
+              </p>
+            </div>
+            <Console />
+          </div>
+        </section>
+
+        {SCENES.map((s) => (
+          <section className="scene" data-scene={s.scene} key={s.scene}>
+            <div className="wrap">
+              <div className="scene-text">
+                <h2>
+                  {s.title.split(/(?<=\.) /).map((line) => (
+                    <span key={line}>{line} </span>
+                  ))}
+                </h2>
+                <p>{s.text}</p>
+                <pre>
+                  <code>{s.cmd.join("\n")}</code>
+                </pre>
+              </div>
+            </div>
+          </section>
+        ))}
+      </Stage>
+
+      <section className="band" aria-labelledby="replay">
         <div className="wrap">
-          <h1>Intelligence without a fixed runtime.</h1>
-          <p className="lede">
-            Capsoryn keeps an AI agent&rsquo;s entire working state in one folder: the task, the conversation, the files
-            and a log nobody can quietly edit. Crash it, move it to another machine or hand it to another model, and the
-            work carries on from the last step.
-          </p>
-          <p className="cta">
-            <Link className="btn primary" href="/docs/quickstart/">
-              Read the quickstart
-            </Link>
-            <a className="btn" href={RUNTIME}>
-              Source on GitHub
-            </a>
-          </p>
-        </div>
-        <div className="wrap wide">
-          <HeroStrand />
-        </div>
-        <div className="wrap">
-          <p className="strand-caption">
-            One capsule&rsquo;s history, from the demo below.<span className="narrow-only"> Scroll sideways to see all of it.</span>
-          </p>
+          <div className="band-head">
+            <h2 id="replay">Watch one model finish what another started</h2>
+            <p>
+              This is a recording, not a mock-up. GigaChat-2-Max wrote the code, then GigaChat-2-Pro took over the same
+              capsule, ran the tests and finished. Recorded 18 December 2026, with the long waits shortened.
+            </p>
+          </div>
+          <Replay />
         </div>
       </section>
 
       <section className="band" aria-labelledby="folder">
-        <div className="wrap split">
-          <div>
-            <h2 id="folder">A capsule is a folder</h2>
+        <div className="wrap">
+          <div className="band-head">
+            <h2 id="folder">The whole agent is a folder</h2>
             <p>
-              Nothing about the agent lives in a process, a vendor&rsquo;s session or a database. If you have the folder,
-              you have the agent: copy it, back it up, read it with <code>cat</code>.
-            </p>
-            <p>
-              The format is an <Link href="/spec/">open spec</Link>, so other runtimes can resume a capsule too.
+              Nothing lives in a process, a vendor&rsquo;s session or a database. Copy it, back it up, read it with{" "}
+              <code>cat</code>. The format is an <Link href="/spec/">open spec</Link>, so other runtimes can resume a
+              capsule too.
             </p>
           </div>
           <dl className="folder">
@@ -148,73 +169,47 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band" aria-labelledby="demo">
-        <div className="wrap">
-          <h2 id="demo">The demo, in seven commands</h2>
-          <p className="section-lede">
-            Each step is a real command. <Link href="/docs/demo/">The demo script</Link> runs all seven in one take,
-            with free scripted models for a rehearsal or with real ones.
-          </p>
-          <ol className="steps">
-            {STEPS.map((s) => (
-              <li key={s.title}>
-                <div>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </div>
-                <pre>
-                  <code>{s.cmd.map((c) => (c.startsWith(" ") ? c : `$ ${c}`)).join("\n")}</code>
-                </pre>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       <section className="band" aria-labelledby="measured">
         <div className="wrap">
-          <h2 id="measured">What we measured</h2>
-          <p className="section-lede">Run on 17 and 18 December 2026. The raw data is in the repository.</p>
-          <div className="table-wrap">
-            <table className="measured">
-              <thead>
-                <tr>
-                  <th scope="col">Test</th>
-                  <th scope="col">Result</th>
-                  <th scope="col">Data</th>
-                </tr>
-              </thead>
-              <tbody>
-                {MEASURED.map((m) => (
-                  <tr key={m.what}>
-                    <td data-h="Test">{m.what}</td>
-                    <td data-h="Result">{m.result}</td>
-                    <td data-h="Data">{m.link && <a href={m.link[1]}>{m.link[0]}</a>}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="band-head">
+            <h2 id="measured">Measured, including the misses</h2>
+            <p>
+              Run on 17 and 18 December 2026. The raw data is in the repository, and the{" "}
+              <Link href="/docs/smoke/">full report</Link> lists what failed.
+            </p>
           </div>
+          <dl className="measured">
+            {MEASURED.map((m) => (
+              <div key={m.n}>
+                <dt>
+                  <strong>{m.n}</strong> {m.what}
+                </dt>
+                <dd>
+                  {m.note} <a href={m.link[1]}>{m.link[0]}</a>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
       <section className="band" aria-labelledby="limits">
         <div className="wrap split">
-          <div>
+          <div className="band-head">
             <h2 id="limits">What it doesn&rsquo;t do</h2>
             <p>
-              The short version. <Link href="/docs/limits/">All the limits</Link> and the{" "}
-              <Link href="/docs/security/">security model</Link> are in the docs.
+              Read <Link href="/docs/limits/">all the limits</Link> and the{" "}
+              <Link href="/docs/security/">security model</Link> before you rely on it.
             </p>
           </div>
           <ul className="limits">
             <li>
-              <strong>Switching moves the work, not the mind.</strong> Model B reads everything model A did, then makes
-              its own choices.
+              <strong>Switching moves the work, not the mind.</strong> The next model reads everything the last one did,
+              then makes its own choices.
             </li>
             <li>
-              <strong>A receipt proves the record, not the result.</strong> It shows the log wasn&rsquo;t changed, not that
-              the agent&rsquo;s code is right.
+              <strong>A receipt proves the record, not the result.</strong> It shows the log wasn&rsquo;t changed, not
+              that the agent&rsquo;s code is right.
             </li>
             <li>
               <strong>A crash costs one step.</strong> The step in progress runs again, and its model call is paid for
@@ -227,10 +222,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band last" aria-labelledby="try">
+      <section className="start" aria-labelledby="try">
         <div className="wrap split">
           <div>
-            <h2 id="try">Try it without an API key</h2>
+            <h2 id="try">Start one now. No API key.</h2>
             <p>
               The first run uses a scripted model: free, and the same every time. You need Python 3.11 or newer, git and
               Docker.

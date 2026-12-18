@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Bricolage_Grotesque, JetBrains_Mono, Public_Sans } from "next/font/google";
+import { Funnel_Display, Funnel_Sans, JetBrains_Mono } from "next/font/google";
 import { GITHUB } from "@/lib/content";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", axes: ["wdth", "opsz"] });
-const publicSans = Public_Sans({ subsets: ["latin"], variable: "--font-public" });
+const display = Funnel_Display({ subsets: ["latin"], variable: "--font-display" });
+const sans = Funnel_Sans({ subsets: ["latin"], variable: "--font-sans" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 const description =
@@ -15,21 +15,24 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL ?? "https://capsoryn.xyz"),
   title: { default: "Capsoryn: intelligence without a fixed runtime", template: "%s | Capsoryn" },
   description,
-  openGraph: { title: "Capsoryn", description, type: "website" },
+  openGraph: { title: "Capsoryn: intelligence without a fixed runtime", description, type: "website", url: "/" },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#0a0a0c", colorScheme: "dark" };
 
 function Mark() {
   return (
     <svg viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" className="mark">
-      <path d="M8 1h8v14H8a7 7 0 0 1 0-14z" fill="var(--cobalt)" />
-      <path d="M16 1h8a7 7 0 0 1 0 14h-8z" fill="var(--gel)" />
+      <path d="M8 1h8v14H8a7 7 0 0 1 0-14z" fill="#2f57ff" />
+      <path d="M16 1h8a7 7 0 0 1 0 14h-8z" fill="#ffc42e" />
     </svg>
   );
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${publicSans.variable} ${jetbrains.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${jetbrains.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <header className="top">
@@ -42,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/docs/">Docs</Link>
               <Link href="/spec/">Spec</Link>
               <a href={`${GITHUB}/capsoryn`}>GitHub</a>
+              <Link className="top-cta" href="/docs/quickstart/">Quickstart</Link>
             </nav>
           </div>
         </header>

@@ -1,0 +1,204 @@
+[
+ {
+  "seq": 0,
+  "clock": "05:49:28",
+  "type": "capsule_created",
+  "hash": "3b4ddaa561",
+  "t": 0,
+  "text": "Capsule created"
+ },
+ {
+  "seq": 1,
+  "clock": "05:49:31",
+  "type": "checkpoint",
+  "hash": "0d4ab71b04",
+  "t": 1.5,
+  "text": "cp-0001",
+  "cp": "cp-0001"
+ },
+ {
+  "seq": 2,
+  "clock": "05:49:31",
+  "type": "run_started",
+  "hash": "e406fdf1a8",
+  "t": 1.88,
+  "text": "Run started in the Docker sandbox",
+  "model": "GigaChat-2-Max"
+ },
+ {
+  "seq": 3,
+  "clock": "05:49:41",
+  "type": "model_call",
+  "hash": "3bb7a896fd",
+  "t": 3.38,
+  "text": "GigaChat-2-Max replied",
+  "meta": "390 tokens in, 429 out"
+ },
+ {
+  "seq": 4,
+  "clock": "05:49:41",
+  "type": "tool_call",
+  "hash": "8eeced5b2b",
+  "t": 3.76,
+  "text": "write_file calc.py",
+  "file": "calc.py",
+  "body": "def add(a, b):\n    return a + b"
+ },
+ {
+  "seq": 5,
+  "clock": "05:49:41",
+  "type": "tool_result",
+  "hash": "e0d830af1b",
+  "t": 4.14,
+  "text": "wrote 31 bytes to calc.py"
+ },
+ {
+  "seq": 6,
+  "clock": "05:49:41",
+  "type": "checkpoint",
+  "hash": "7fdaade808",
+  "t": 4.52,
+  "text": "cp-0002",
+  "cp": "cp-0002"
+ },
+ {
+  "seq": 7,
+  "clock": "05:49:43",
+  "type": "model_call",
+  "hash": "149fffee65",
+  "t": 6.02,
+  "text": "GigaChat-2-Max replied",
+  "meta": "842 tokens in, 134 out"
+ },
+ {
+  "seq": 8,
+  "clock": "05:49:43",
+  "type": "tool_call",
+  "hash": "e418875c75",
+  "t": 6.4,
+  "text": "write_file test_calc.py",
+  "file": "test_calc.py",
+  "body": "import unittest\nfrom calc import add\n\nclass TestAddFunction(unittest.TestCase):\n    \n    def test_add_positive_numbers(self):\n        self.assertEqual(add(3, 5), 8)\n        \n    def test_add_negative_numbers(self):\n        self.assertEqual(add(-3, -5), -8)\n        \n    def test_add_mixed_signs(self):\n        self.assertEqual(add(-3, 5), 2)\n        \nif __name__ == '__main__':\n    unittest.main()"
+ },
+ {
+  "seq": 9,
+  "clock": "05:49:43",
+  "type": "tool_result",
+  "hash": "00991dc126",
+  "t": 6.78,
+  "text": "wrote 397 bytes to test_calc.py"
+ },
+ {
+  "seq": 10,
+  "clock": "05:49:43",
+  "type": "checkpoint",
+  "hash": "e714a8e43f",
+  "t": 7.16,
+  "text": "cp-0003",
+  "cp": "cp-0003"
+ },
+ {
+  "seq": 11,
+  "clock": "05:49:43",
+  "type": "run_ended",
+  "hash": "c58f699001",
+  "t": 7.54,
+  "text": "Run stopped after 2 steps"
+ },
+ {
+  "seq": 12,
+  "clock": "05:49:45",
+  "type": "model_switch",
+  "hash": "3c11fb4920",
+  "t": 8.71,
+  "text": "capsoryn switch: GigaChat-2-Max to GigaChat-2-Pro",
+  "model": "GigaChat-2-Pro"
+ },
+ {
+  "seq": 13,
+  "clock": "05:49:47",
+  "type": "run_started",
+  "hash": "0c6c88dbca",
+  "t": 10.21,
+  "text": "Run started in the Docker sandbox",
+  "model": "GigaChat-2-Pro"
+ },
+ {
+  "seq": 14,
+  "clock": "05:49:49",
+  "type": "model_call",
+  "hash": "d33f385998",
+  "t": 11.71,
+  "text": "GigaChat-2-Pro replied",
+  "meta": "1,002 tokens in, 28 out"
+ },
+ {
+  "seq": 15,
+  "clock": "05:49:49",
+  "type": "tool_call",
+  "hash": "db030066a7",
+  "t": 12.09,
+  "text": "run_command python -m unittest -v"
+ },
+ {
+  "seq": 16,
+  "clock": "05:49:49",
+  "type": "tool_result",
+  "hash": "163d4599cf",
+  "t": 12.48,
+  "text": "exit code: 0, 3 tests ok"
+ },
+ {
+  "seq": 17,
+  "clock": "05:49:49",
+  "type": "checkpoint",
+  "hash": "be02edff34",
+  "t": 12.86,
+  "text": "cp-0004",
+  "cp": "cp-0004"
+ },
+ {
+  "seq": 18,
+  "clock": "05:49:50",
+  "type": "model_call",
+  "hash": "363b72e6d4",
+  "t": 14.0,
+  "text": "GigaChat-2-Pro replied",
+  "meta": "1,126 tokens in, 49 out"
+ },
+ {
+  "seq": 19,
+  "clock": "05:49:50",
+  "type": "tool_call",
+  "hash": "56390054c9",
+  "t": 14.38,
+  "text": "finish",
+  "meta": "Created calc.py with an add function and test_calc.py with unit tests."
+ },
+ {
+  "seq": 21,
+  "clock": "05:49:50",
+  "type": "checkpoint",
+  "hash": "588425be27",
+  "t": 15.14,
+  "text": "cp-0005",
+  "cp": "cp-0005"
+ },
+ {
+  "seq": 22,
+  "clock": "05:49:50",
+  "type": "acceptance",
+  "hash": "5ccd1cf59b",
+  "t": 15.52,
+  "text": "Success check passed",
+  "meta": "python -m unittest -v"
+ },
+ {
+  "seq": 23,
+  "clock": "05:49:50",
+  "type": "run_ended",
+  "hash": "80ef83ddda",
+  "t": 15.9,
+  "text": "Run completed"
+ }
+]
