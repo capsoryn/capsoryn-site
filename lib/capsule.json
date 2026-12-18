@@ -1,0 +1,42 @@
+[
+ [
+  "manifest.json",
+  "Name, model, status, and the current checkpoint",
+  "{\n  \"spec_version\": \"0.1\",\n  \"capsule_id\": \"850e52f7079577e668027161e8f9c8f9\",\n  \"name\": \"demo\",\n  \"created_at\": \"2026-12-18T10:03:53.477191Z\",\n  \"updated_at\": \"2026-12-18T10:03:55.702461Z\",\n  \"status\": \"completed\",\n  \"model\": \"fake:fake-script.json\",\n  \"head\": \"cp-0006\",\n  \"parent\": null,\n  \"sandbox\": {\n    \"image\": \"python:3.12-slim\",\n    \"network\": \"none\"\n  },\n  \"credentials_required\": [],\n  \"runtime\": {\n    \"name\": \"capsoryn\",\n    \"version\": \"0.0.1\"\n  }\n}\n"
+ ],
+ [
+  "task.json",
+  "The goal, the command that decides success, and the budget",
+  "{\n  \"goal\": \"Create calc.py with a function add(a, b) that returns a + b, and test_calc.py with unittest tests for it.\",\n  \"acceptance\": {\n    \"command\": \"python -m unittest -v\",\n    \"timeout_s\": 120\n  },\n  \"constraints\": [\n    \"Standard library only.\"\n  ],\n  \"budget\": {\n    \"max_steps\": 12\n  }\n}\n"
+ ],
+ [
+  "state/transcript.jsonl",
+  "The whole conversation, in a format no provider owns",
+  "{\n  \"role\": \"user\",\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"Task:\\nCreate calc.py with a function add(a, b) that returns a + b, and test_calc.py with unittest tests for it.\\n\\nConstraints:\\n- Standard library only.\\n\\nSuccess check (must exit 0): `python -m unittest -v`\"\n    }\n  ]\n}\n{\n  \"role\": \"assistant\",\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"I'll look at the workspace first.\"\n    }\n  ],\n  \"model\": \"fake:fake-script.json\",\n  \"tool_calls\": [\n    {\n      \"id\": \"call_0_0\",\n      \"name\": \"list_files\",\n      \"arguments\": {}\n    }\n  ]\n}\n{\n  \"role\": \"tool\",\n  \"tool_call_id\": \"call_0_0\",\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"(empty)\"\n    }\n  ]\n}\n{\n  \"role\": \"assistant\",\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"Writing the module.\"\n    }\n  ],\n  \"model\": \"fake:fake-script.json\",\n  \"tool_calls\": [\n    {\n      \"id\": \"call_1_0\",\n      \"name\": \"write_file\",\n      \"arguments\": {\n        \"path\": \"calc.py\",\n        \"content\": \"def add(a, b):\\n    return a + b\\n\"\n      }\n    }\n  ]\n}\n{\n  \"role\": \"tool\",\n  \"tool_call_id\": \"call_1_0\",\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"wrote 32 bytes to calc.py\"\n    }\n  ]\n}\n{\n  \"role\": \"assistant\",\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"Writing the tests.\"\n    }\n  ],\n  \"model\": \"fake:fake-script.json\",\n  \"tool_calls\": [\n    {\n      \"id\": \"call_2_0\",\n      \"name\": \"write_file\",\n      \"arguments\": {\n        \"path\": \"test_calc.py\",\n        \"content\": \"import unittest\\n\\nfrom calc import add\\n\\n\\nclass TestAdd(unittest.TestCase):\\n    def test_ints(self):\\n        self.assertEqual(add(2, 3), 5)\\n\\n    def test_negative(self):\\n        self.assertEqual(add(-1, 1), 0)\\n\\n\\nif __name__ == \\\"__main__\\\":\\n    unittest.main()\\n\"\n      }\n    }\n  ]\n}\n{\n  \"role\": \"tool\",\n  \"tool_call_id\": \"call_2_0\",\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"wrote 257 bytes to test_calc.py\"\n    }\n  ]\n}"
+ ],
+ [
+  "workspace/",
+  "The agent's files, and the only folder its sandbox can see",
+  "# calc.py\ndef add(a, b):\n    return a + b\n\n# test_calc.py\nimport unittest\n\nfrom calc import add\n\n\nclass TestAdd(unittest.TestCase):\n    def test_ints(self):\n        self.assertEqual(add(2, 3), 5)\n\n    def test_negative(self):\n        self.assertEqual(add(-1, 1), 0)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+ ],
+ [
+  "workspace.git/",
+  "The files' history, kept where the sandbox can't reach it",
+  "aee328b  cp-0006\nd30e494  cp-0005\n82a70ad  cp-0004\n test_calc.py | 15 +++++++++++++++\n 1 file changed, 15 insertions(+)\n88239e4  cp-0003\n calc.py | 2 ++\n 1 file changed, 2 insertions(+)\n26a5d88  cp-0002\ne84cbbc  cp-0001\n0b75b1f  capsule: initial workspace"
+ ],
+ [
+  "checkpoints/",
+  "One per step: a commit, the transcript length and a log root",
+  "{\n  \"id\": \"cp-0006\",\n  \"parent\": \"cp-0005\",\n  \"created_at\": \"2026-12-18T10:03:54.908405Z\",\n  \"model\": \"fake:fake-script.json\",\n  \"workspace_commit\": \"aee328bec3e56eaadb0ab60fb76316da8a00c833\",\n  \"state_sha256\": \"28a1b206575f671f571ad011aaa5fa88bb2cdd446c182e061260e586fbf87256\",\n  \"transcript_len\": 12,\n  \"events\": {\n    \"from\": 18,\n    \"to\": 21\n  },\n  \"event_root\": \"0e6023ae6781ec532879ae6d6bd676040d007a13e07667b06505dca66cedd3b0\",\n  \"usage\": {\n    \"input_tokens\": 731,\n    \"output_tokens\": 227,\n    \"cost_usd\": 0.0\n  }\n}\n"
+ ],
+ [
+  "events.jsonl",
+  "Every model call and tool call, hash-linked",
+  " 0  capsule_created  0000000000 > cd6ab9d89a\n 1  checkpoint       cd6ab9d89a > dd99d40a04\n 2  run_started      dd99d40a04 > 5367067a57\n 3  model_call       5367067a57 > 1d86c3716e\n 4  tool_call        1d86c3716e > 65c1656efb\n 5  tool_result      65c1656efb > 6347b25383\n 6  checkpoint       6347b25383 > 7fc69a093d\n 7  model_call       7fc69a093d > a803e5bd48\n 8  tool_call        a803e5bd48 > 8dbfc10fdd\n 9  tool_result      8dbfc10fdd > 8e431c2cca\n10  checkpoint       8e431c2cca > 08048b0e1a\n11  model_call       08048b0e1a > 057288a2ed\n12  tool_call        057288a2ed > 36b7e701d4\n13  tool_result      36b7e701d4 > 44afd19f5c\n14  checkpoint       44afd19f5c > 1363e7d020\n15  model_call       1363e7d020 > eb4d0b2806\n16  tool_call        eb4d0b2806 > 3d2dc8e9fc\n17  tool_result      3d2dc8e9fc > 812618082b\n18  checkpoint       812618082b > 54f29a96ea\n19  model_call       54f29a96ea > d287542f73\n20  tool_call        d287542f73 > 373d2ad57c\n21  tool_result      373d2ad57c > c002dde3f7\n22  checkpoint       c002dde3f7 > 6bcf579dab\n23  acceptance       6bcf579dab > 7604e8ecb0\n24  run_ended        7604e8ecb0 > c3d842603d"
+ ],
+ [
+  "receipts/",
+  "Transactions that put log roots on Robinhood Chain",
+  "# Empty until you put a receipt on-chain:\ncapsoryn anchor demo --network rh-mainnet"
+ ]
+]

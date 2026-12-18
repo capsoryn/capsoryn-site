@@ -8,6 +8,7 @@ export const metadata: Metadata = { title: "Docs" };
 // One line per page. The index is built here rather than from docs/README.md, so it can't drift from the nav.
 const BLURB: Record<string, string> = {
   quickstart: "Run your first agent in about a minute, with no API key.",
+  api: "Create, run and follow agents from your own program, on your own computer.",
   architecture: "What a capsule is, and what happens during a run.",
   limits: "What Capsoryn does not do.",
   security: "What the sandbox, the secret scan and hosted mode protect against, and what they don't.",

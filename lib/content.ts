@@ -7,7 +7,7 @@ export const APP = "https://app.capsoryn.xyz";
 export const GITHUB = "https://github.com/capsoryn";
 
 /** Docs in reading order; the index page (README.md) is the docs home. */
-export const DOC_ORDER = ["quickstart", "architecture", "limits", "security", "chain", "bench", "smoke", "demo"];
+export const DOC_ORDER = ["quickstart", "api", "architecture", "limits", "security", "chain", "bench", "smoke", "demo"];
 
 export function slugify(text: string) {
   return text

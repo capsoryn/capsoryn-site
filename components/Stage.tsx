@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CapsuleStage, Scene, Slot } from "@/lib/stage";
 
 /**
- * A pinned 3D capsule behind its children. Children marked `data-scene` choose what it does as they
+ * A pinned 3D machine behind its children. Children marked `data-scene` choose what it does as they
  * scroll to the middle of the screen; the hero's command buttons send a `capsule` event.
  */
 export default function Stage({ children }: { children: React.ReactNode }) {
@@ -32,7 +32,7 @@ export default function Stage({ children }: { children: React.ReactNode }) {
           const h1 = root.querySelector("h1"), tall = canvas.current?.clientHeight;
           if (!h1 || !tall) return;
           const box = h1.getBoundingClientRect();
-          stage?.beside((box.top - root.getBoundingClientRect().top + box.height * 0.62) / tall);
+          stage?.beside((box.top - root.getBoundingClientRect().top + 60) / 2 / tall);
         };
         document.fonts?.ready.then(() => !gone && fit());
         const size = new ResizeObserver(fit);

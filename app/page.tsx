@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Console from "@/components/Console";
+import Explorer from "@/components/Explorer";
 import Copy from "@/components/Copy";
 import Clip from "@/components/Clip";
 import Replay from "@/components/Replay";
@@ -42,17 +43,6 @@ const SCENES: { scene: string; title: string; text: string; cmd: string[] }[] = 
   },
 ];
 
-const FOLDER: [string, string][] = [
-  ["task.json", "The goal, the command that decides success, and the budget"],
-  ["state/transcript.jsonl", "The whole conversation, in a format no provider owns"],
-  ["workspace/", "The agent's files, and the only folder its sandbox can see"],
-  ["workspace.git/", "The files' history, kept where the sandbox can't reach it"],
-  ["checkpoints/", "One per step: a commit, the transcript length and a log root"],
-  ["events.jsonl", "Every model call and tool call, hash-linked"],
-  ["receipts/", "Transactions that put log roots on Robinhood Chain"],
-  ["manifest.json", "Name, model, status, and the current checkpoint"],
-];
-
 const MEASURED: { n: string; what: string; note: string; link: [string, string] }[] = [
   {
     n: "98 of 98",
@@ -80,6 +70,8 @@ const MEASURED: { n: string; what: string; note: string; link: [string, string] 
   },
 ];
 
+const TALLIES: [string, number][] = [["Max, then Pro", 7], ["Max alone", 6], ["Pro alone", 4]];
+
 const QUICK = `git clone ${RUNTIME}
 cd capsoryn
 python3 -m venv .venv && . .venv/bin/activate
@@ -89,6 +81,18 @@ capsoryn new demo \\
   --script examples/add-feature/fake-script.json
 capsoryn run demo
 capsoryn verify demo`;
+
+const API = `curl http://127.0.0.1:7777/api/capsules \\
+  -H 'Content-Type: application/json' \\
+  -d '{"name": "fix-dates",
+       "goal": "Add a function that parses ISO dates, with tests.",
+       "acceptance": "python -m unittest",
+       "model": "gigachat/GigaChat-2-Max"}'
+
+curl http://127.0.0.1:7777/api/capsules/fix-dates/run \\
+  -H 'Content-Type: application/json' -d '{}'
+
+curl -N http://127.0.0.1:7777/api/capsules/fix-dates/stream`;
 
 export default function Home() {
   return (
@@ -125,7 +129,7 @@ export default function Home() {
                   ))}
                 </h2>
                 <p>{s.text}</p>
-                <pre>
+                <pre className="panel">
                   <code>
                     {s.cmd.map((line) => (
                       <span className="cmd-line" key={line}>{line}</span>
@@ -151,7 +155,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band" aria-labelledby="dashboard">
+      <section className="band plate" aria-labelledby="dashboard">
         <div className="wrap">
           <div className="band-head">
             <h2 id="dashboard">See a crash, then the comeback</h2>
@@ -172,25 +176,40 @@ export default function Home() {
           <div className="band-head">
             <h2 id="folder">The whole agent is a folder</h2>
             <p>
-              Nothing lives in a process, a vendor&rsquo;s session or a database. Copy it, back it up, read it with{" "}
-              <code>cat</code>. The format is an <Link href="/spec/">open spec</Link>, so other runtimes can resume a
+              Nothing lives in a process, a vendor&rsquo;s session or a database. Copy it, back it up, open any file below. The format is an <Link href="/spec/">open spec</Link>, so other runtimes can resume a
               capsule too.
             </p>
           </div>
-          <dl className="folder">
-            {FOLDER.map(([path, what]) => (
-              <div key={path}>
-                <dt>
-                  <code>{path}</code>
-                </dt>
-                <dd>{what}</dd>
-              </div>
-            ))}
-          </dl>
+          <Explorer />
         </div>
       </section>
 
-      <section className="band" aria-labelledby="measured">
+      <section className="band" aria-labelledby="api">
+        <div className="wrap split">
+          <div className="band-head">
+            <h2 id="api">Run agents from your own code</h2>
+            <p>
+              <code>capsoryn serve</code> starts an API on your computer. Create an agent, start it and follow every step
+              live, then pause, fork or verify it, from any language.
+            </p>
+            <p>
+              <Link className="btn" href="/docs/api/">Read the API guide</Link>
+            </p>
+          </div>
+          <div className="code-card framed">
+            <div className="bar">
+              <span className="name"><i className="sq on" />API</span>
+              <span className="state">On your computer</span>
+              <Copy text={API} />
+            </div>
+            <pre>
+              <code>{API}</code>
+            </pre>
+          </div>
+        </div>
+      </section>
+
+      <section className="band plate" aria-labelledby="measured">
         <div className="wrap">
           <div className="band-head">
             <h2 id="measured">Measured, including the misses</h2>
@@ -205,6 +224,22 @@ export default function Home() {
                 <dt>
                   <strong>{m.n}</strong> {m.what}
                 </dt>
+                {m.n === "98 of 98" && (
+                  <dd className="trials" role="img" aria-label="100 trials: 98 recovered, 2 had already finished">
+                    {Array.from({ length: 100 }, (_, i) => <i key={i} className={i < 98 ? "on" : ""} />)}
+                  </dd>
+                )}
+                {m.n === "7 of 10" && (
+                  <dd className="tallies">
+                    {TALLIES.map(([name, n]) => (
+                      <div key={name}>
+                        <span>{name}</span>
+                        <span className="cells" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} className={i < n ? "on" : ""} />)}</span>
+                        <b>{n}</b>
+                      </div>
+                    ))}
+                  </dd>
+                )}
                 <dd>
                   {m.note} <a href={m.link[1]}>{m.link[0]}</a>
                 </dd>

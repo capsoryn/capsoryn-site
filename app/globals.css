@@ -1,21 +1,30 @@
-/* Two colours carry the idea everywhere: cobalt is the work, yellow is the model. */
+/* One idea, heat: graphite for everything, ember for what is live, white-hot for what took over or finished. */
 :root {
-  --ground: #0a0a0c;
-  --raised: #131317;
-  --raised-2: #1c1c22;
-  --text: #f3f2ec;
-  --text-2: #a9aab3;
-  --text-3: #7d7e89;
-  --line: #2a2a32;
-  --edge: #4a4a55;
-  --work: #2f57ff;
-  --work-soft: #8fa5ff;
-  --model: #ffc42e;
-  --ink: #0a0a0c;
-  --pass: #46d08d;
-  --fail: #ff6a55;
+  --ground: #0b0a09;
+  --raised: #131110;
+  --raised-2: #1f1c19;
+  --text: #f3eee7;
+  --text-2: #aca59c;
+  --text-3: #918980;
+  --line: #2a2622;
+  --edge: #463f39;
+  --accent: #ff6b1a;
+  --accent-soft: #ffa877;
+  --hot: #ffe6cf;
+  --ink: #0b0a09;
+  --pass: #93cfa8;
+  --fail: #ff5263;
 
-  --display: var(--font-display), system-ui, sans-serif;
+  /* what the 3D machine is made of */
+  --glow: #ff6420;
+  --glow-2: #ffe2c4;
+  --glow-3: #a89c90;
+  --metal: #3d3936;
+  --floor: #54443a;
+  --key: #ffeee0;
+  --rim: #ffc39a;
+
+  --display: var(--font-sans), system-ui, sans-serif;
   --body: var(--font-sans), system-ui, sans-serif;
   --code: var(--font-jetbrains), ui-monospace, monospace;
 
@@ -24,8 +33,8 @@
   --t-md: 1.0625rem;
   --t-lg: 1.3125rem;
   --t-xl: 1.75rem;
-  --t-2xl: clamp(2.25rem, 4.4vw, 4rem);
-  --t-hero: clamp(2.9rem, 6.6vw, 6.5rem);
+  --t-2xl: clamp(2.2rem, 4.2vw, 3.75rem);
+  --t-hero: clamp(2.9rem, 6.3vw, 6rem);
 
   --wrap: 1320px;
   --top: 68px;
@@ -54,9 +63,9 @@ h1,
 h2,
 h3 {
   font-family: var(--display);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.038em;
   margin: 0;
   text-wrap: balance;
 }
@@ -110,12 +119,12 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--model);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: var(--model);
+  background: var(--accent);
   color: var(--ink);
 }
 
@@ -169,8 +178,8 @@ th {
 }
 
 .sq.on {
-  background: var(--model);
-  border-color: var(--model);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 /* the strip along the top of a window: what it is, then its one control */
@@ -294,7 +303,7 @@ th {
 
 /* ------------------------------------------------------------------ buttons */
 
-/* the primary button is built like the container: a cobalt body with a yellow module */
+/* the primary button glows like the core */
 .btn {
   position: relative;
   display: inline-flex;
@@ -312,10 +321,11 @@ th {
 
 .btn.primary {
   border: 0;
-  color: #fff;
+  color: var(--ink);
+  font-weight: 600;
   padding-right: 74px;
-  background: linear-gradient(90deg, var(--work) calc(100% - 50px), var(--model) calc(100% - 50px));
-  background-size: 100% 100%;
+  background: linear-gradient(90deg, var(--accent) calc(100% - 50px), var(--ink) calc(100% - 50px), var(--ink) calc(100% - 49px), var(--accent) calc(100% - 49px));
+  box-shadow: 0 0 44px -10px var(--accent);
 }
 
 .btn.primary::after {
@@ -347,7 +357,7 @@ th {
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  background: radial-gradient(ellipse 48% 60% at 70% 48%, #1b2350 0%, #10121f 45%, var(--ground) 78%);
+  background: var(--ground);
 }
 
 .stage-pin canvas {
@@ -365,11 +375,11 @@ th {
 
 .stage-still {
   position: absolute;
-  right: 2.5vw;
-  top: 7svh;
-  width: 54vw;
-  height: 74svh;
-  object-fit: contain;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%;
   transition: opacity 0.6s;
 }
 
@@ -381,6 +391,20 @@ th {
   position: relative;
   margin-top: -100vh;
   margin-top: -100svh;
+}
+
+.hero::before,
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--ground) 12%, color-mix(in srgb, var(--ground) 72%, transparent) 36%, transparent 58%);
+}
+
+.hero,
+.scene {
+  position: relative;
 }
 
 .hero-in {
@@ -400,8 +424,8 @@ th {
 
 .hero h1 {
   font-size: var(--t-hero);
-  letter-spacing: -0.05em;
-  line-height: 0.94;
+  letter-spacing: -0.052em;
+  line-height: 0.95;
   max-width: 9.5ch;
   text-wrap: wrap;
 }
@@ -410,8 +434,8 @@ th {
   margin: 28px 0 0;
   font-size: var(--t-lg);
   line-height: 1.45;
-  color: #cfd0d8;
-  max-width: 42ch;
+  color: #cdc6bd;
+  max-width: 36ch;
 }
 
 .cta {
@@ -425,8 +449,6 @@ th {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   border: 1px solid var(--edge);
-  background: color-mix(in srgb, var(--ground) 80%, transparent);
-  backdrop-filter: blur(14px);
 }
 
 .console-keys {
@@ -446,7 +468,7 @@ th {
 }
 
 .console-keys button[aria-pressed="true"] {
-  background: var(--model);
+  background: var(--accent);
   color: var(--ink);
 }
 
@@ -489,15 +511,14 @@ th {
 
 .scene-text p {
   margin: 24px 0 28px;
-  color: #c2c3cc;
+  color: #c4bdb4;
   font-size: var(--t-lg);
   line-height: 1.45;
 }
 
 .scene-text pre {
   border: 1px solid var(--edge);
-  background: color-mix(in srgb, var(--ground) 72%, transparent);
-  padding: 14px 16px;
+  padding: 16px 18px;
   font-size: var(--t-ui);
 }
 
@@ -507,7 +528,7 @@ th {
 
 .cmd-line::before {
   content: "$ ";
-  color: var(--model);
+  color: var(--accent);
 }
 
 /* ------------------------------------------------------------------ bands */
@@ -550,6 +571,39 @@ th {
   max-width: 36ch;
 }
 
+/* a window: a solid slab of the same metal, lit along its top edge */
+.panel,
+.clip,
+.replay,
+.code-card,
+.limits,
+.measured,
+.console {
+  background: linear-gradient(180deg, #1b1816, var(--raised) 220px);
+  box-shadow: inset 0 1px 0 #6b6057, 0 40px 80px -30px #000;
+}
+
+/* a section that stands on a plate of its own, scored with the machine's floor grid */
+.plate {
+  position: relative;
+  margin-top: 150px;
+  padding: 120px 0 130px;
+  border-block: 1px solid var(--edge);
+  background: #100e0c;
+  isolation: isolate;
+}
+
+.plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 50% 0 / 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 90% at 50% 0, #000, transparent 85%);
+}
+
 /* the recorded run */
 .clip {
   border: 1px solid var(--edge);
@@ -572,7 +626,6 @@ th {
 
 .replay {
   border: 1px solid var(--edge);
-  background: var(--ground);
 }
 
 .replay .name {
@@ -580,12 +633,12 @@ th {
 }
 
 .replay .name.a {
-  background: var(--work);
-  color: #fff;
+  background: var(--accent);
+  color: var(--ink);
 }
 
 .replay .name.b {
-  background: var(--model);
+  background: var(--hot);
   color: var(--ink);
 }
 
@@ -625,13 +678,13 @@ th {
 }
 
 .replay-line b.on.a {
-  background: var(--work);
-  border-color: var(--work);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .replay-line b.on.b {
-  background: var(--model);
-  border-color: var(--model);
+  background: var(--hot);
+  border-color: var(--hot);
 }
 
 .replay-line b.sw.on {
@@ -689,15 +742,15 @@ th {
   width: 9px;
   height: 9px;
   margin-right: 9px;
-  background: var(--work);
+  background: var(--accent);
 }
 
 .feed .checkpoint.b span::before {
-  background: var(--model);
+  background: var(--hot);
 }
 
 .feed .model_switch {
-  background: var(--model);
+  background: var(--hot);
   color: var(--ink);
   font-weight: 600;
   padding-block: 10px;
@@ -705,7 +758,7 @@ th {
 }
 
 .feed .model_switch .hash {
-  color: #6b4e00;
+  color: #7a5232;
 }
 
 .feed .acceptance span {
@@ -752,42 +805,96 @@ th {
   overflow: auto;
 }
 
-/* the folder */
-.folder {
-  margin: 0;
-  border: 1px solid var(--edge);
-}
-
-.folder > div {
+/* the agent, opened */
+.explorer-body {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  align-items: stretch;
+  grid-template-columns: 340px minmax(0, 1fr);
+  height: 560px;
 }
 
-.folder > div + div {
+.explorer ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--edge);
+}
+
+.explorer li {
+  flex: 1;
+  display: grid;
+}
+
+.explorer li + li {
   border-top: 1px solid var(--line);
 }
 
-.folder dt,
-.folder dd {
-  margin: 0;
-  padding: 15px 24px;
-}
-
-.folder dt code {
-  font-size: clamp(1.1rem, 2vw, 1.75rem);
-  letter-spacing: -0.03em;
-}
-
-.folder > div:hover dt code {
-  color: var(--model);
-}
-
-.folder dd {
+.explorer li button {
   display: flex;
   align-items: center;
-  border-left: 1px solid var(--line);
+  gap: 14px;
+  padding: 0 22px;
+  border: 0;
+  background: none;
   color: var(--text-2);
+  font-family: var(--code);
+  font-size: 0.9375rem;
+  text-align: left;
+}
+
+.explorer li button:hover {
+  color: var(--text);
+  background: var(--raised-2);
+}
+
+.explorer li button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.explorer li i {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border: 1px solid currentColor;
+}
+
+.explorer li .dir {
+  box-shadow: 3px -3px 0 -1px var(--ground), 3px -3px 0 0 currentColor;
+}
+
+.explorer-file {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.explorer-file p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  max-width: none;
+  margin: 0;
+  padding: 17px 26px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+}
+
+.explorer-file p code {
+  color: var(--accent-soft);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.explorer-file pre {
+  flex: 1;
+  padding: 22px 26px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
 }
 
 /* measured: the headline number is as wide as its claim is strong, so one dominates */
@@ -833,7 +940,8 @@ th {
   display: block;
   font-weight: 500;
   font-size: clamp(2.6rem, 5vw, 4.6rem);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.045em;
+  word-spacing: 0.08em;
   line-height: 1.02;
   margin-bottom: 14px;
   white-space: nowrap;
@@ -841,9 +949,9 @@ th {
 
 .measured > div:first-child strong {
   font-size: clamp(4rem, 9.4vw, 9rem);
-  letter-spacing: -0.065em;
+  letter-spacing: -0.05em;
   line-height: 0.9;
-  color: var(--model);
+  color: var(--accent);
 }
 
 .measured dd {
@@ -855,6 +963,57 @@ th {
 .measured dd a {
   color: var(--text);
   white-space: nowrap;
+}
+
+.measured .trials {
+  display: grid;
+  grid-template-columns: repeat(25, 1fr);
+  gap: 5px;
+  max-width: none;
+  margin: 26px 0 22px;
+}
+
+.trials i,
+.tallies i {
+  aspect-ratio: 1;
+  border: 1px solid var(--edge);
+}
+
+.trials .on,
+.tallies .on {
+  border: 0;
+  background: var(--accent);
+}
+
+.measured .tallies {
+  display: grid;
+  gap: 12px;
+  max-width: none;
+  margin: 26px 0 22px;
+  font-family: var(--code);
+  font-size: var(--t-ui);
+}
+
+.tallies > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 14px;
+}
+
+.tallies .cells {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+}
+
+.tallies > div:not(:first-child) .on {
+  background: var(--text-3);
+}
+
+.tallies b {
+  color: var(--text);
+  font-weight: 500;
 }
 
 /* limits */
@@ -885,16 +1044,17 @@ th {
   margin-bottom: 8px;
 }
 
-/* quickstart: the page ends on the body of the capsule */
+/* quickstart: the page ends at full heat */
 .start {
+  color: var(--ink);
   margin-top: 170px;
-  background: var(--work);
+  background: var(--accent);
   padding: 110px 0;
 }
 
 .start p {
   margin-top: 24px;
-  color: #dfe5ff;
+  color: #2b1206;
   font-size: var(--t-lg);
   max-width: 34ch;
   line-height: 1.45;
@@ -904,10 +1064,17 @@ th {
   align-items: center;
 }
 
+.start .code-card {
+  color: var(--text);
+}
+
 .code-card {
   min-width: 0;
-  background: var(--ground);
   border: 1px solid var(--ground);
+}
+
+.code-card.framed {
+  border-color: var(--edge);
 }
 
 .code-card pre {
@@ -961,8 +1128,8 @@ th {
 }
 
 .doc-nav a[aria-current="page"]::before {
-  background: var(--model);
-  border-color: var(--model);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .toc p {
@@ -1005,7 +1172,7 @@ th {
 .prose p,
 .prose li,
 .prose td {
-  color: #cdced6;
+  color: #cec8c0;
 }
 
 .prose strong {
@@ -1013,7 +1180,7 @@ th {
 }
 
 .prose a {
-  color: var(--work-soft);
+  color: var(--accent-soft);
 }
 
 .prose ul,
@@ -1036,6 +1203,14 @@ th {
   background: var(--raised-2);
   padding: 2px 6px;
   overflow-wrap: anywhere;
+}
+
+.prose td:first-child code {
+  white-space: nowrap;
+}
+
+.prose td code {
+  overflow-wrap: normal;
 }
 
 .table-wrap {
@@ -1081,7 +1256,7 @@ tr:last-child td {
 .prose blockquote {
   margin: 0 0 1em;
   padding-left: 18px;
-  border-left: 3px solid var(--model);
+  border-left: 3px solid var(--accent);
 }
 
 .edit {
@@ -1111,7 +1286,7 @@ tr:last-child td {
 }
 
 .prose .doc-list dt a:hover {
-  color: var(--model);
+  color: var(--accent);
 }
 
 .doc-list dd {
@@ -1157,24 +1332,29 @@ tr:last-child td {
 }
 
 @media (max-width: 860px), (max-aspect-ratio: 95/100) {
-  .stage-pin {
-    background: radial-gradient(ellipse 90% 42% at 50% 27%, #1b2350 0%, #10121f 50%, var(--ground) 85%);
-  }
-
-  .stage-still {
-    right: 3vw;
-    top: 13svh;
-    width: 42vw;
-    height: 22svh;
-  }
-
   .hero .hero-in {
     gap: 24px;
     padding-top: calc(var(--top) + 18px);
     padding-bottom: 20px;
   }
 
-  /* the container keeps the top half; each scene's words arrive below it */
+  /* the machine stands above the headline, so nothing is read across it */
+  .stage-still {
+    height: 330px;
+    object-position: 82% 50%;
+    mask-image: linear-gradient(#000 60%, transparent);
+  }
+
+  .hero-text {
+    padding-top: 196px;
+  }
+
+  .hero::before,
+  .scene::before {
+    background: linear-gradient(0deg, var(--ground) 30%, transparent 62%);
+  }
+
+  /* the machine keeps the top half; each scene's words arrive below it */
   .scene {
     align-items: flex-end;
     padding-bottom: 8vh;
@@ -1248,9 +1428,14 @@ tr:last-child td {
     padding-top: 104px;
   }
 
+  .plate {
+    margin-top: 104px;
+    padding: 80px 0 84px;
+  }
+
   .band-head,
   .split,
-  .folder > div {
+  .explorer-body {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1271,7 +1456,11 @@ tr:last-child td {
   }
 
   .measured > div:first-child strong {
-    font-size: 18.5vw;
+    font-size: 17vw;
+  }
+
+  .trials {
+    grid-template-columns: repeat(20, 1fr) !important;
   }
 
   .replay-body {
@@ -1306,13 +1495,37 @@ tr:last-child td {
     margin-left: auto;
   }
 
-  .folder dt {
-    padding: 14px 18px 0;
+  .explorer-body {
+    height: auto;
   }
 
-  .folder dd {
-    border-left: 0;
-    padding: 4px 18px 14px;
+  .explorer ul {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--edge);
+    scrollbar-width: none;
+  }
+
+  .explorer li + li {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .explorer li button {
+    padding: 15px 16px;
+    white-space: nowrap;
+  }
+
+  .explorer-file p {
+    padding: 14px 18px;
+  }
+
+  .explorer-file pre {
+    height: 340px;
+    flex: none;
+    padding: 18px;
+    font-size: 0.78rem;
   }
 
   .measured > div {
