@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Console from "@/components/Console";
 import Copy from "@/components/Copy";
+import Clip from "@/components/Clip";
 import Replay from "@/components/Replay";
 import Stage from "@/components/Stage";
 import { GITHUB } from "@/lib/content";
@@ -143,6 +144,21 @@ export default function Home() {
             </p>
           </div>
           <Replay />
+        </div>
+      </section>
+
+      <section className="band" aria-labelledby="dashboard">
+        <div className="wrap">
+          <div className="band-head">
+            <h2 id="dashboard">See a crash, then the comeback</h2>
+            <p>
+              The <a href={`${GITHUB}/capsoryn-web`}>dashboard</a> runs on your own computer and follows your agents live.
+              Here a run is killed mid-step, then resumed from its last checkpoint. It&rsquo;s the real dashboard with the
+              scripted test model; only the timing is edited.
+            </p>
+          </div>
+          <Clip src="/dashboard" poster="/dashboard.webp"
+            label="Screen recording of the dashboard: an agent is running, is killed, shows as interrupted, then resumes and passes its check." />
         </div>
       </section>
 

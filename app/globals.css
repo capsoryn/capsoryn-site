@@ -477,6 +477,44 @@ button {
 }
 
 /* the recorded run */
+.clip {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.clip button {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  border: 1px solid #4a4a55;
+  background: var(--ground);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.clip button:hover {
+  border-color: var(--text);
+}
+
+/* phones: leave out the clip's side list, so the agent itself is large enough to follow */
+@media (max-width: 860px) {
+  .clip video {
+    aspect-ratio: 1000 / 800;
+    object-fit: cover;
+    object-position: 100% 0;
+  }
+}
+
 .replay {
   border: 1px solid var(--line);
   border-radius: 20px;
