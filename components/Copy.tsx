@@ -7,7 +7,6 @@ export default function Copy({ text }: { text: string }) {
   return (
     <button
       type="button"
-      className="copy"
       onClick={async () => {
         await navigator.clipboard.writeText(text);
         setDone(true);

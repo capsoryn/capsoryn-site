@@ -126,7 +126,11 @@ export default function Home() {
                 </h2>
                 <p>{s.text}</p>
                 <pre>
-                  <code>{s.cmd.join("\n")}</code>
+                  <code>
+                    {s.cmd.map((line) => (
+                      <span className="cmd-line" key={line}>{line}</span>
+                    ))}
+                  </code>
                 </pre>
               </div>
             </div>
@@ -249,7 +253,11 @@ export default function Home() {
             </p>
           </div>
           <div className="code-card">
-            <Copy text={QUICK} />
+            <div className="bar">
+              <span className="name"><i className="sq on" />Terminal</span>
+              <span className="state">Quickstart</span>
+              <Copy text={QUICK} />
+            </div>
             <pre>
               <code>{QUICK}</code>
             </pre>

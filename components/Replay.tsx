@@ -64,8 +64,8 @@ export default function Replay() {
 
   return (
     <div className="replay" ref={box}>
-      <div className="replay-bar">
-        <span className={`who ${count > HANDOVER ? "b" : "a"}`}>{model}</span>
+      <div className="bar">
+        <span className={`name ${count > HANDOVER ? "b" : "a"}`}>{model}</span>
         <span className="state">{done ? "Completed" : count > HANDOVER ? "Continuing the work" : "Working"}</span>
         <button type="button" onClick={() => { if (done) setT(0); setPlaying(done || !playing); }}>
           {done ? "Play again" : playing ? "Pause" : "Play"}

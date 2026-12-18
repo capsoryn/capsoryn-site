@@ -27,12 +27,16 @@ export default function Clip({ src, poster, label }: { src: string; poster: stri
 
   return (
     <div className="clip">
+      <div className="bar">
+        <span className="name"><i className={playing ? "sq on" : "sq"} />Dashboard</span>
+        <span className="state">Recording</span>
+        <button type="button" onClick={toggle}>{playing ? "Pause" : "Play"}</button>
+      </div>
       <video ref={video} poster={poster} width={1280} height={800} muted loop playsInline preload="none"
         aria-label={label} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
         <source src={`${src}.webm`} type="video/webm" />
         <source src={`${src}.mp4`} type="video/mp4" />
       </video>
-      <button type="button" onClick={toggle}>{playing ? "Pause" : "Play"}</button>
     </div>
   );
 }
