@@ -1,6 +1,6 @@
 import Link from "next/link";
 import LangLink from "@/components/LangLink";
-import { APP, GITHUB } from "@/lib/content";
+import { APP, GITHUB, X_URL } from "@/lib/content";
 import { home, type Lang } from "@/lib/lang";
 
 const TEXT = {
@@ -64,6 +64,7 @@ export default function Chrome({ lang, children }: { lang: Lang; children: React
             <Link href={`${at}spec/`}>{t.capsuleSpec}</Link>
             <Link href={`${at}docs/security/`}>{t.security}</Link>
             <a href={`${GITHUB}`}>GitHub</a>
+            <a href={X_URL} aria-label={lang === "zh" ? "X 上的 Capsoryn" : "Capsoryn on X"}>X</a>
           </nav>
         </div>
       </footer>

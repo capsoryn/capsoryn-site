@@ -6,6 +6,7 @@ import { Marked, Renderer, type Tokens } from "marked";
 const CONTENT = join(process.cwd(), "content");
 export const APP = "https://app.capsoryn.xyz";
 export const GITHUB = "https://github.com/capsoryn";
+export const X_URL = "https://x.com/capsoryn";
 
 /** Docs in reading order; the index page (README.md) is the docs home. */
 export const DOC_ORDER = ["quickstart", "api", "architecture", "limits", "security", "chain", "bench", "smoke", "demo"];
