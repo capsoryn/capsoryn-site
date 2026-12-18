@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Funnel_Display, Funnel_Sans, JetBrains_Mono } from "next/font/google";
-import { GITHUB } from "@/lib/content";
+import { APP, GITHUB } from "@/lib/content";
 import "./globals.css";
 
 const display = Funnel_Display({ subsets: ["latin"], variable: "--font-display" });
@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/docs/">Docs</Link>
               <Link href="/spec/">Spec</Link>
               <a href={`${GITHUB}/capsoryn`}>GitHub</a>
-              <Link className="top-cta" href="/docs/quickstart/">Quickstart</Link>
+              <a className="top-cta" href={APP}>Open app</a>
             </nav>
           </div>
         </header>
@@ -57,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               can implement.
             </p>
             <nav aria-label="Footer">
+              <a href={APP}>App</a>
               <Link href="/docs/quickstart/">Quickstart</Link>
               <Link href="/docs/">Docs</Link>
               <Link href="/spec/">Capsule spec</Link>

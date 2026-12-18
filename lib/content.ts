@@ -3,6 +3,7 @@ import { join, posix } from "node:path";
 import { Marked, Renderer, type Tokens } from "marked";
 
 const CONTENT = join(process.cwd(), "content");
+export const APP = "https://app.capsoryn.xyz";
 export const GITHUB = "https://github.com/capsoryn";
 
 /** Docs in reading order; the index page (README.md) is the docs home. */

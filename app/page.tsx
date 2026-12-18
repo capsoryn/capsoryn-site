@@ -4,7 +4,7 @@ import Copy from "@/components/Copy";
 import Clip from "@/components/Clip";
 import Replay from "@/components/Replay";
 import Stage from "@/components/Stage";
-import { GITHUB } from "@/lib/content";
+import { APP, GITHUB } from "@/lib/content";
 
 const RUNTIME = `${GITHUB}/capsoryn`;
 const BLOB = `${RUNTIME}/blob/main`;
@@ -106,8 +106,8 @@ export default function Home() {
                 <Link className="btn primary" href="/docs/quickstart/">
                   Run your first agent
                 </Link>
-                <a className="btn" href={RUNTIME}>
-                  View the source
+                <a className="btn" href={APP}>
+                  Try it in your browser
                 </a>
               </p>
             </div>
@@ -152,7 +152,8 @@ export default function Home() {
           <div className="band-head">
             <h2 id="dashboard">See a crash, then the comeback</h2>
             <p>
-              The <a href={`${GITHUB}/capsoryn-web`}>dashboard</a> runs on your own computer and follows your agents live.
+              The <a href={`${GITHUB}/capsoryn-web`}>dashboard</a> runs on your own computer and follows your agents live, or{" "}
+              <a href={APP}>use it online</a>: sign in with your email or wallet and run a few small agents a day on GigaChat.
               Here a run is killed mid-step, then resumed from its last checkpoint. It&rsquo;s the real dashboard with the
               scripted test model; only the timing is edited.
             </p>
