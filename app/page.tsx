@@ -77,9 +77,9 @@ const MEASURED: { what: string; result: string; link?: [string, string] }[] = [
     link: ["transaction", "https://robinhoodchain.blockscout.com/tx/0x3ece930983d8590086db2ce37687c91a28627e5f85452826af1dfca18955f5d7"],
   },
   {
-    what: "Ten coding tasks, handed from one real model to another mid-task",
-    result: "Not run yet. The tasks and harness are ready; the run needs provider keys.",
-    link: ["tasks", "/docs/bench/"],
+    what: "Ten small coding tasks, handed from GigaChat-2-Max to GigaChat-2-Pro after two steps",
+    result: "7 of 10 passed. Alone, Max passed 6 and Pro 4. One run each, so the differences may be chance.",
+    link: ["bench", "/docs/bench/"],
   },
 ];
 
@@ -174,7 +174,7 @@ export default function Home() {
       <section className="band" aria-labelledby="measured">
         <div className="wrap">
           <h2 id="measured">What we measured</h2>
-          <p className="section-lede">Run on 17 December 2026. The raw data is in the repository.</p>
+          <p className="section-lede">Run on 17 and 18 December 2026. The raw data is in the repository.</p>
           <div className="table-wrap">
             <table className="measured">
               <thead>

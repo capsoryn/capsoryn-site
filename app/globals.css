@@ -627,11 +627,6 @@ td {
   font-weight: 600;
 }
 
-.measured tr:last-child td:nth-child(2) {
-  font-weight: 400;
-  color: var(--ink-2);
-}
-
 /* limits */
 .limits {
   list-style: none;
