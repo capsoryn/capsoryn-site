@@ -72,9 +72,9 @@ const MEASURED: { what: string; result: string; link?: [string, string] }[] = [
     link: ["quickstart", "/docs/quickstart/"],
   },
   {
-    what: "One receipt on Robinhood Chain testnet",
-    result: "24,609 gas",
-    link: ["transaction", "https://explorer.testnet.chain.robinhood.com/tx/0x9b7f524b7b961572176e36f6c7426e0ac3483b089a630be0369c8456305a94f1"],
+    what: "One receipt on Robinhood Chain mainnet",
+    result: "24,609 gas, about 0.0000005 ETH",
+    link: ["transaction", "https://robinhoodchain.blockscout.com/tx/0x3ece930983d8590086db2ce37687c91a28627e5f85452826af1dfca18955f5d7"],
   },
   {
     what: "Ten coding tasks, handed from one real model to another mid-task",
